@@ -10,9 +10,9 @@ const ptm=x=>{const m=String(x||'').trim().match(/^(\d{1,2})(?::(\d{2}))?(?::\d{
 const fD=ms=>new Date(ms).toLocaleDateString('en-GB',{timeZone:'Asia/Karachi',weekday:'short',day:'numeric',month:'short'});
 const fT=ms=>new Date(ms).toLocaleTimeString('en-US',{timeZone:'Asia/Karachi',hour:'numeric',minute:'2-digit'});
 const rel=ms=>{const m=Math.max(0,Math.round(ms/60000)),d=Math.floor(m/1440),h=Math.floor(m%1440/60),mm=m%60;return d?`${d} day${d>1?'s':''} ${h} h`:h?`${h} h ${mm} min`:`${mm} min`};
-async function sheetTab(name,first){const r=await fetch('https://docs.google.com/spreadsheets/d/1ETUkCyewpOHez6MwWZ0XEc1JFV7ixPPKWekJcwGwgrw/gviz/tq?tqx=out:csv&headers=1&sheet='+encodeURIComponent(name)+'&t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);
+async function sheetTab(name,first,rg){const r=await fetch('https://docs.google.com/spreadsheets/d/1E0m5k_f8dr9jpLUuSkcu6VGFYvVk5hTbJzj24YTpQ14/gviz/tq?tqx=out:csv&headers=1&sheet='+encodeURIComponent(name)+(rg?'&range='+rg:'')+'&t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);
  const T=csv2(await r.text());const hd=(T[0]||[]).map(x=>String(x).trim().toLowerCase());if(!hd[0]||!hd[0].startsWith(first))return [];return T.slice(1).filter(x=>x.some(v=>String(v).trim()!==''))}
-async function mcPull(){try{const [sc,lu,re,lv]=await Promise.all([sheetTab('Schedule','date'),sheetTab('Line-ups','house'),sheetTab('Results','competition'),sheetTab('Live','status')]);
+async function mcPull(){try{const [sc,lu,re,lv]=await Promise.all([sheetTab('Schedule','date','A4:G200').then(normSched),sheetTab('Line-ups','house'),sheetTab('Results','competition'),sheetTab('Live','status')]);
  const sched=sc.map(r=>{const d=parseInt(r[0]);if(!(d>=1&&d<=31))return null;const a=ptm(r[3]),b=ptm(r[4]);const A=a?PKT(d,a[0],a[1]):PKT(d,0,0);let B=a?(b?PKT(d,b[0],b[1]):A+3*36e5):PKT(d+1,0,0);if(B<=A)B+=864e5;
   return {d,ev:String(r[1]||'').trim(),comp:String(r[2]||'').trim(),st:String(r[3]||'').trim(),en:String(r[4]||'').trim(),v:String(r[5]||'').trim(),type:String(r[6]||'').trim(),A,B,timed:!!a}}).filter(Boolean).sort((x,y)=>x.A-y.A);
  const lineups=lu.map(r=>({h:hn(r[0]),comp:String(r[1]||'').trim(),g:/^sub/i.test(r[2])?'Substitutes':/^res/i.test(r[2])?'Reserves':'Main',n:String(r[3]||'').trim(),fin:/^true$/i.test(String(r[4]).trim())})).filter(x=>x.h&&x.comp&&x.n);

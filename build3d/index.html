@@ -1165,9 +1165,9 @@ const dow=d=>DOW[(d+1)%7]; // 1 Dec 2026 is a Tuesday
 const at=(d,h,m=0)=>Date.UTC(2026,11,d,h-5,m);
 
 /* ---------- data: defaults, replaced by the Google Sheet when it loads ---------- */
-const SHEET='1ETUkCyewpOHez6MwWZ0XEc1JFV7ixPPKWekJcwGwgrw';
+const SHEET='1E0m5k_f8dr9jpLUuSkcu6VGFYvVk5hTbJzj24YTpQ14';
 function csv(t){const R=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){r.push(f);f=''}else if(c=='\n'){r.push(f);R.push(r);r=[];f=''}else if(c!='\r')f+=c}if(f!==''||r.length){r.push(f);R.push(r)}return R}
-async function tab(name){const r=await fetch('https://docs.google.com/spreadsheets/d/'+SHEET+'/gviz/tq?tqx=out:csv&headers=1&sheet='+encodeURIComponent(name)+'&t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);return csv(await r.text()).slice(1).filter(x=>x.some(v=>String(v).trim()!==''))}
+async function tab(name,rg){const r=await fetch('https://docs.google.com/spreadsheets/d/'+SHEET+'/gviz/tq?tqx=out:csv&headers=1&sheet='+encodeURIComponent(name)+(rg?'&range='+rg:'')+'&t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);return csv(await r.text()).slice(1).filter(x=>x.some(v=>String(v).trim()!==''))}
 let NOT=[['Every team member is expected at the venue on event days, players and supporters alike. Your cheering counts for your House.','TRUE'],['Stage 1: intra-House rounds run 11–15 December, organised by your colour lead and sports coordinators.','TRUE'],['Line-ups lock on 15 December, after the intra-House rounds.',''],['For details, contact Muhammad Owais, HR Department · 0309 6674613.','']];
 let SC=[['8','Announcement','','','','All Houses','Build-up'],['9','Colour Houses','','','','All Houses','Build-up'],['10','Poll finalising','','','','All Houses','Build-up'],['11','Stage 1 begins: intra-House rounds','','','','Inside each House','Stage 1'],['12','Intra-House rounds','','','','Inside each House','Stage 1'],['13','Intra-House rounds','','','','Inside each House','Stage 1'],['14','Intra-House rounds','','','','Inside each House','Stage 1'],['15','Teams finalised','','','','All Houses','Stage 1'],['16',"Women's Table Tennis","Women's Table Tennis",'12:00 AM','','Smoke Area','Game day'],['17','Chess','Chess','12:00 AM','3:00 AM','Smoke Area','Game day'],['17','Snakes & Ladders','Snakes & Ladders','3:00 AM','4:00 AM','Smoke Area','Game day'],['19',"Women's Badminton","Women's Badminton",'12:30 PM','2:00 PM','Common Grounds','Game day'],['19','Football league','Football','1:00 PM','5:00 PM','Common Grounds','Game day'],['20','Cricket league','Cricket','12:00 PM','5:00 PM','Common Grounds','Game day'],['20',"Men's Badminton league","Men's Badminton",'1:00 PM','4:00 PM','Common Grounds','Game day'],['23',"Men's Table Tennis","Men's Table Tennis",'12:00 AM','3:00 AM','Smoke Area','Game day'],['23','Carrom','Carrom','2:00 AM','4:00 AM','Gaming Area','Game day'],['25','Escalation Desk','Escalation Desk','12:00 AM','','Gaming Area','Game day'],['26','Cricket final','Cricket','12:00 PM','2:30 PM','Common Grounds','Finale'],['26','Tug of War','Tug of War','12:00 PM','2:30 PM','Common Grounds','Finale'],['26','Football final','Football','2:30 PM','3:00 PM','Common Grounds','Finale'],['26',"Men's Badminton final","Men's Badminton",'3:30 PM','4:00 PM','Common Grounds','Finale'],['26','Closing ceremony & House Cup','','4:00 PM','5:00 PM','Common Grounds','Finale']];
 const pt=x=>{const m=String(x||'').trim().match(/^(\d{1,2})(?::(\d{2}))?(?::\d{2})?\s*([AaPp])/);if(!m)return null;let h=+m[1]%12;if(/[Pp]/.test(m[3]))h+=12;return [h,+(m[2]||0)]};
@@ -1321,7 +1321,7 @@ function step(){cx.clearRect(0,0,cv.width,cv.height);parts.forEach(p=>{p.x+=p.vx
 const cupIo=new IntersectionObserver(es=>{if(es[0].isIntersecting){burst();cupIo.disconnect()}},{threshold:.35});cupIo.observe(document.getElementById('cup'));
 document.querySelector('.trophy').addEventListener('click',burst);
 /* pull the latest from the Google Sheet */
-async function pull(){try{const [n,sc]=await Promise.all([tab('Notices'),tab('Schedule')]);if(n.length){NOT=n;drawTicker()}if(sc.length){SC=sc;drawCal();buildNext();cd();drawCards()}}catch(e){}}
+async function pull(){try{if(typeof normSched!=='function'){setTimeout(pull,1500);return}const sc=normSched(await tab('Schedule','A4:G200'));if(sc.length){SC=sc;drawCal();buildNext();cd();drawCards()}}catch(e){}}
 pull();setInterval(pull,300000);
 }
 </script>
@@ -1361,7 +1361,7 @@ function drawStd(){const el=document.getElementById('stand');if(!el)return;
  else{const top=rows.filter(r=>r.p===rows[0].p);if(top.length>1)L.textContent=top.map(r=>r.n).join(' & ')+' are level on top';else{const gap=rows[0].p-rows[1].p;L.textContent=`${rows[0].n} House leads by ${gap} point${gap===1?'':'s'}`}
   N.textContent=stdAt?'Updated '+stdAt.toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'Live from the results sheet.'}}
 function csv2(t){const R=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){r.push(f);f=''}else if(c=='\n'){r.push(f);R.push(r);r=[];f=''}else if(c!='\r')f+=c}if(f!==''||r.length){r.push(f);R.push(r)}return R}
-async function pullStd(){try{const r=await fetch('https://docs.google.com/spreadsheets/d/1ETUkCyewpOHez6MwWZ0XEc1JFV7ixPPKWekJcwGwgrw/gviz/tq?tqx=out:csv&headers=1&sheet=Standings&t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
+async function pullStd(){try{const r=await fetch('https://docs.google.com/spreadsheets/d/1E0m5k_f8dr9jpLUuSkcu6VGFYvVk5hTbJzj24YTpQ14/gviz/tq?tqx=out:csv&headers=1&sheet=Standings&t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
  const T=csv2(await r.text());if(T.length<2)return;const hd=T[0].map(x=>x.trim().toLowerCase());const ci=k=>hd.findIndex(x=>x===k||x.startsWith(k));
  const iH=ci('house'),iP=ci('point');if(iH<0||iP<0)return;const iPl=ci('played'),iW=ci('won');
  const next=HS.map(h=>({n:h[0],p:0,pl:null,w:null}));let hit=0;
@@ -1369,6 +1369,38 @@ async function pullStd(){try{const r=await fetch('https://docs.google.com/spread
   if(iPl>=0&&String(row[iPl]).trim()!=='')o.pl=String(row[iPl]).trim();if(iW>=0&&String(row[iW]).trim()!=='')o.w=String(row[iW]).trim();hit++});
  if(!hit)return;STD=next;stdAt=new Date();drawStd()}catch(e){}}
 drawStd();pullStd();setInterval(pullStd,60000);
+
+/* ---------- master sheet Schedule -> site rows ----------
+   Sheet columns: Date | Day | Time | What happens | Where | In charge | Status
+   Site rows:     [day, event, competition, start, end, venue, type] */
+function normSched(T){
+ const out=[];
+ const fmt=x=>x.h+':'+String(x.mi).padStart(2,'0')+' '+x.ap+'M';
+ const val=x=>x.h%12+(x.ap==='P'?12:0)+x.mi/60;
+ const times=t=>{const k=[...String(t||'').matchAll(/(\d{1,2})(?::(\d{2}))?\s*(?:([AaPp])[Mm])?/g)].map(m=>({h:+m[1],mi:+(m[2]||0),ap:(m[3]||'').toUpperCase()}));
+  if(!k.length)return ['',''];const a=k[0],b=k[1];
+  if(b&&!b.ap)b.ap=a.ap;
+  if(!a.ap&&b&&b.ap){a.ap=b.ap;if(val(a)>val(b))a.ap=b.ap==='P'?'A':'P'}
+  if(!a.ap)a.ap='A';
+  return [fmt(a),b&&b.ap?fmt(b):'']};
+ const BASES=[/table tennis/i,/football/i,/cricket/i,/badminton/i,/chess/i,/carrom/i,/snakes/i,/tug of war/i,/escalation desk/i];
+ const one=(ev0,d,st,en,venue,fin)=>{
+  let ev=ev0.replace(/^FINALE:\s*/i,'').trim();const g=ev.match(/\((women's|men's)\)/i);
+  ev=ev.replace(/\s*\([^)]*\)/g,' ').replace(/\s+/g,' ').trim();
+  if(g)ev=g[1][0].toUpperCase()+g[1].slice(1).toLowerCase()+' '+ev;
+  const gen=/^women's\b/i.test(ev)?"Women's ":/^men's\b/i.test(ev)?"Men's ":'';
+  let comp='';
+  if(/table tennis/i.test(ev))comp=gen+'Table Tennis';else if(/badminton/i.test(ev))comp=gen+'Badminton';
+  else if(/football/i.test(ev))comp='Football';else if(/cricket/i.test(ev))comp='Cricket';else if(/chess/i.test(ev))comp='Chess';
+  else if(/carrom/i.test(ev))comp='Carrom';else if(/snakes/i.test(ev))comp='Snakes & Ladders';else if(/tug of war/i.test(ev))comp='Tug of War';
+  else if(/escalation desk/i.test(ev))comp='Escalation Desk';
+  const type=fin?'Finale':comp?'Game day':d<=10?'Build-up':d<=15?'Stage 1':'Game day';
+  out.push([String(d),ev,comp,st,en,venue,type])};
+ T.forEach(r=>{const m=String(r[0]||'').match(/(\d{1,2})\s*[A-Za-z]{3}/);if(!m||!/dec/i.test(String(r[0])))return;const d=+m[1];if(!(d>=1&&d<=31))return;
+  const raw=String(r[3]||'').trim();if(!raw)return;const [st,en]=times(r[2]);const venue=String(r[4]||'').trim().replace(/\barea\b/g,'Area');const fin=/^FINALE:/i.test(raw);
+  const nb=BASES.filter(b=>b.test(raw)).length;
+  if(nb>1&&/\sand\s/i.test(raw))raw.replace(/^FINALE:\s*/i,'').split(/\s+and\s+/i).forEach(p=>one(p,d,st,en,venue,fin));else one(raw,d,st,en,venue,fin)});
+ return out}
 
 const map=document.getElementById('map');document.getElementById('mapBtn').addEventListener('click',()=>map.classList.add('on'));document.getElementById('mapX').addEventListener('click',()=>map.classList.remove('on'));
 map.addEventListener('click',e=>{if(e.target===map)map.classList.remove('on')});
@@ -1386,9 +1418,9 @@ const ptm=x=>{const m=String(x||'').trim().match(/^(\d{1,2})(?::(\d{2}))?(?::\d{
 const fD=ms=>new Date(ms).toLocaleDateString('en-GB',{timeZone:'Asia/Karachi',weekday:'short',day:'numeric',month:'short'});
 const fT=ms=>new Date(ms).toLocaleTimeString('en-US',{timeZone:'Asia/Karachi',hour:'numeric',minute:'2-digit'});
 const rel=ms=>{const m=Math.max(0,Math.round(ms/60000)),d=Math.floor(m/1440),h=Math.floor(m%1440/60),mm=m%60;return d?`${d} day${d>1?'s':''} ${h} h`:h?`${h} h ${mm} min`:`${mm} min`};
-async function sheetTab(name,first){const r=await fetch('https://docs.google.com/spreadsheets/d/1ETUkCyewpOHez6MwWZ0XEc1JFV7ixPPKWekJcwGwgrw/gviz/tq?tqx=out:csv&headers=1&sheet='+encodeURIComponent(name)+'&t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);
+async function sheetTab(name,first,rg){const r=await fetch('https://docs.google.com/spreadsheets/d/1E0m5k_f8dr9jpLUuSkcu6VGFYvVk5hTbJzj24YTpQ14/gviz/tq?tqx=out:csv&headers=1&sheet='+encodeURIComponent(name)+(rg?'&range='+rg:'')+'&t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);
  const T=csv2(await r.text());const hd=(T[0]||[]).map(x=>String(x).trim().toLowerCase());if(!hd[0]||!hd[0].startsWith(first))return [];return T.slice(1).filter(x=>x.some(v=>String(v).trim()!==''))}
-async function mcPull(){try{const [sc,lu,re,lv]=await Promise.all([sheetTab('Schedule','date'),sheetTab('Line-ups','house'),sheetTab('Results','competition'),sheetTab('Live','status')]);
+async function mcPull(){try{const [sc,lu,re,lv]=await Promise.all([sheetTab('Schedule','date','A4:G200').then(normSched),sheetTab('Line-ups','house'),sheetTab('Results','competition'),sheetTab('Live','status')]);
  const sched=sc.map(r=>{const d=parseInt(r[0]);if(!(d>=1&&d<=31))return null;const a=ptm(r[3]),b=ptm(r[4]);const A=a?PKT(d,a[0],a[1]):PKT(d,0,0);let B=a?(b?PKT(d,b[0],b[1]):A+3*36e5):PKT(d+1,0,0);if(B<=A)B+=864e5;
   return {d,ev:String(r[1]||'').trim(),comp:String(r[2]||'').trim(),st:String(r[3]||'').trim(),en:String(r[4]||'').trim(),v:String(r[5]||'').trim(),type:String(r[6]||'').trim(),A,B,timed:!!a}}).filter(Boolean).sort((x,y)=>x.A-y.A);
  const lineups=lu.map(r=>({h:hn(r[0]),comp:String(r[1]||'').trim(),g:/^sub/i.test(r[2])?'Substitutes':/^res/i.test(r[2])?'Reserves':'Main',n:String(r[3]||'').trim(),fin:/^true$/i.test(String(r[4]).trim())})).filter(x=>x.h&&x.comp&&x.n);
