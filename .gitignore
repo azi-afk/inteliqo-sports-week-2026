@@ -1,0 +1,6 @@
+*.bak*
+old.html
+scene.new.js
+.DS_Store
+song.mp3
+__pycache__/
