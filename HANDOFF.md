@@ -51,6 +51,10 @@ The page is public. Every update must:
 
 **`tools/`** holds the one-off patch scripts used in this session. They have already been applied.
 
+### Build on Windows
+
+`make.py` opens files without an encoding, so on Windows run `python -I -X utf8 build3d/make.py` from the repo root. (`-I` ignores `PYTHONUTF8`.)
+
 ### Preview locally
 
 ```bash
@@ -120,24 +124,46 @@ To fill the Standings board, add a `Standings` tab with the columns House | Poin
 
    On phones it runs full width.
 
+## Phase 1 redesign (7 Dec, built, not published)
+
+Azi's rules for this work: keep the purple company theme (no new colours per zone), no "slop", super smooth on phone and desktop, easy navigation, use attention psychology.
+
+- **Zones.** The 17 stops are grouped into 5 zones (`ZONES` in `make.py`, one source of truth): Warm-up (1-6), The Arena (7-14), Escalation Desk (15), House Cup (16), Finish (17). (Numbers updated after the Phase 2 reorder.)
+- **Mood transitions (`scene.js`, "zones" block).** Sky, fog, light and sparkle colours blend as you run between zones. They stay purple throughout: the Arena gets brighter, as if the lights came on, and the House Cup and Finish get a gold horizon. All colours are set per frame from uniforms, so it costs nothing extra.
+- **Zone title card (`ui.js`, `ui.css`).** A small "Zone 2 of 5 · The Arena" card under the tabs for about 2 seconds, with a soft two-note sound. It uses transform and opacity only.
+- **Whole-course map.** The map now has numbered pins you can tap to fly to a stop, the list is grouped by zone, and a "Visited 5 / 17" progress bar counts up (stamps are stored on the device only). Opens with the M key; Esc closes it. The Map button shows a visited badge.
+- **Next-match pill** in the header: a countdown to the next game, "On now", or a red LIVE score. It reads the sheet through the existing Match centre fetch (`window.__mcData` hook in `mc.js`). On phones it shows only when a match is live.
+- **Bottom bar.** Dots are grouped by zone and show the stop name on hover. If someone sits at one stop for 9 seconds, the Next button pulses, up to 3 times per visit; on desktop a "Scroll, swipe or tap Next" hint also appears.
+- Checked in headless Chrome at 1440x900, 1280x720 and 390x844, with no script errors. Headless rendering is too slow to judge smoothness: check on a real phone.
+
+## Phase 2 (7 Dec, built, not published)
+
+- **New order: what people want first comes first.** Standings ("Who's winning") is now stop 2, straight after Start. Then How it works, Dates, Venues, Competitions, the 8 sports, Escalation Desk, House Cup and Finish. Changed in `STOPS`/`STAGES`/`GANTRIES` (`scene.js`) and `tabdef`/`spk`/`NAVT`/`ZONES` (`make.py`); board labels renumbered (Stage 01 to 09). `STOPLIST`/`ml_old` in `make.py` are unused leftovers.
+- **Contact up front.** A **Help** button sits in the header (also the `?` or `H` key). It opens a sheet: Muhammad Owais, HR, with a one-tap call button (0309 6674613); six quick jumps (Who's winning, Today's matches, Dates, Venues, Rulebook, Course map); and a three-line "Getting around". On phones it is a bottom sheet. The first screen has three quick links under Start the run: Who's winning, Today's matches, Questions?. The Start stop panel also shows the contact line on desktop.
+- **Bars.** The header buttons, tab strip and bottom nav share one solid surface (no live blur over the 3D). The Standings tab is tinted gold so it is easy to find.
+- **Scene modernised** (Azi: "the space looks old"). The pine trees and carnival string lights are gone. In their place: thin LED edge lines either side of the track, low bollards with gold caps every 9 m, and modern towers with floor bands of light and lit roof edges (gold or purple, one instanced draw).
+- **Opening title card replaces the race-bib coupon** (Azi: the coupon overlapped the tab bar). Markup is `.ttl` in `make.py`, styles at the end of `ui.css` ("opening title card"). It reads Inteliqo presents / SPORTS WEEK / 2026 / dates and city / the four House colours, then Start the run and the three quick links. It always starts below the tab bar and is sized by both width and height, so it fits short laptop screens and phones. Don't name anything `.hero`: an old full-screen `.hero` rule from the first page still sits in the CSS. The old `.xbib` styles in `bib.css` are now unused.
+- **Mascots removed** (Azi didn't like them). The gold pacer dot is the only runner again. The House picker on the bib is back to the plain four colours.
+- Also in this phase: crisp fireworks (point shader, purple/gold/white only), HTML finale headline, synthesised sound effects for taps, panels, stops and zones, an automatic light mode for weak devices, and the course stops drawing while a full-screen panel is open.
+- **Artifact limits (checked on the live frame's CSP):** a published artifact can only fetch from itself and Google Fonts, so the Match centre and Standings **cannot read the Google Sheet once published**. Media must be self-hosted (`song.mp3`), and YouTube/Spotify embeds are blocked. GitHub Pages would fix the sheet; that needs Azi's yes.
+- Checked in headless Chrome at 1440x900 and 390x844: the new order, tabs, HUD, Help sheet and quick links, with no script errors (only the expected `song.mp3` 404).
+
 ## Still to do
 
-- [ ] **Fix first:** on desktop at the Finish stop, "MAY THE BEST HOUSE WIN" is cut off on the left and partly hidden behind the Finish board.
-  - Make the sky text smaller, or move it and the statue towards the screen centre-left. The setting is `msgMesh` in `scene.js`.
-  - Otherwise this stop works: the statue, the ball landing in the bowl, the bottom bar showing 17/17 and the Matches tab were all checked, with no script errors. The only console error is the expected missing `song.mp3`.
+- **Sport scenes reworked (7 Dec).** Each sport sits off the track by its own size (`HALF` table in `scene.js`), so cricket no longer runs onto the track. Players are jointed people with faces, kits, numbers, socks and boots. Football: Messi (purple 10) against Ronaldo (gold 7), with name tags, real goals, net bulge, keeper dives and their own celebrations (sky point; jump, spin and SIU), and a live scoreboard. Cricket: bowler run-up and arm, the batter hits a six over the rope, the keeper and fielder react.
+- **Quieter celebrations.** Cheers, fireworks, fanfare and bells are turned well down; the crowd ducks further while music plays.
+- **Smoother (7 Dec).** Things that never move (ground, stands, barriers, posts, gantries, floodlights) are baked into a handful of meshes at load, the 120 towers are one mesh with one window texture, and the far crowd uses simpler shapes. Draw calls at Start went from about 715 to about 305, and triangles from about 670k to about 280k. People animate only near the camera. Objects that move or change colour are marked `userData.keep`.
+- [ ] **Song.** `build3d/song.mp3` is a 50-second cut of BTS's "Dreamers" (146 to 195.5 s, faded, loudness-matched) that Azi supplied. It is **not in git** (`.gitignore`), because a public repo or site would republish a commercial track. Without the file the site runs silently, with no errors. Add it only once there's a right to use it.
+- [x] **Finale message fixed (7 Dec, not published).** It is no longer pinned to the statue. Each frame, `placeMsg()` in `scene.js` measures the Finish board and the tab bar, then puts the message flat to the camera in the biggest free gap. On desktop that is the sky left of the board, above the statue; on phones, the strip between the tabs and the board. There are three text layouts, and the one whose small line reads largest wins. Checked at 1440×900, 1280×720 and 390×844 with no script errors; stepping back hides it.
+- [x] **Navigation bug fixed (7 Dec, not published; also in the live version).** The tab-sync code in `make.py` called `scrollIntoView` on the active tab. In Chrome that cancels the page's smooth scroll, so a jump stopped part-way (Start to Finish stopped at stop 5) and Back from Finish slid back to stop 1. It now scrolls only the `.tw` tab strip sideways. Retested: Start to Finish in one jump, and Back/Next move exactly one stop on desktop and phone.
 - [ ] Check all of the above in the browser on desktop and phone:
   - finale framing;
   - the bottom bar overlapping boards or the sport panel on phones;
   - the Match centre views.
-- [ ] Performance check. Draw calls rose from about 189 to about 268 at a sport stop. Far-away people are already hidden. Keep it smooth on phones.
 - [ ] Get Azi's OK, then republish:
   - slug and title as above;
   - base version = the current live version (check with `get_artifact`);
   - `shared_live: "public"`.
-- [ ] Add the song once Azi sends it:
-  - save it as `build3d/song.mp3`;
-  - publish it alongside index.html as `song.mp3`;
-  - the song plays publicly, so the rights must allow that.
 - [ ] Azi to add the `Standings` tab to the sheet.
 
 ## Rules from Azi

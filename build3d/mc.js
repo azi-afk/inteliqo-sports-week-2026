@@ -20,6 +20,7 @@ async function mcPull(){try{const [sc,lu,re,lv]=await Promise.all([sheetTab('Sch
  const v=lv[0]||[];const st=String(v[0]||'').trim().toLowerCase();
  const live=(st==='live'||st==='paused')&&hn(v[3])&&hn(v[5])?{st,comp:String(v[1]||'').trim(),round:String(v[2]||'').trim(),a:hn(v[3]),sa:String(v[4]||'0').trim(),b:hn(v[5]),sb:String(v[6]||'0').trim(),label:String(v[7]||'').trim(),note:String(v[8]||'').trim(),ko:String(v[9]||'').trim()}:null;
  MC.d={sched,lineups,results,live};MC.at=Date.now();MC.err=false}catch(e){MC.err=true}
+ window.__mcData&&MC.d&&window.__mcData(MC.d);
  document.body.classList.toggle('mc-live',!!(MC.d&&MC.d.live));if(document.body.classList.contains('mc-open'))mcRender()}
 function mcRender(){document.querySelectorAll('#mc [data-mv]').forEach(b=>{const on=b.dataset.mv===MC.view;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
  mcS.textContent=MC.err&&!MC.d?"Couldn't reach the results sheet":MC.at?'Updated '+fT(MC.at):'Loading…';
