@@ -433,11 +433,11 @@ footer img{height:44px}
    <div style="display:grid;gap:8px;justify-items:start"><span class="pill">👥 Team of 3 per House</span><span class="pill">🗓 Fri 25 Dec · from 12 AM</span><span class="pill">🏆 Points from all 3 segments add up</span></div>
   </div>
   <div class="segs">
-   <div class="seg"><div class="no">Segment 01</div><h4>Prompt Speaking</h4><p>Two speakers from your team draw a niche topic and give a short TED-style talk. Three judges score every talk.</p><div class="mic" aria-hidden="true"><i style="height:14px"></i><i style="height:26px;animation-delay:-.2s"></i><i style="height:18px;animation-delay:-.5s"></i><i style="height:28px;animation-delay:-.7s"></i><i style="height:12px;animation-delay:-.3s"></i><i style="height:22px;animation-delay:-.6s"></i></div></div>
+   <div class="seg"><div class="no">Segment 01</div><h4>Prompt Speaking</h4><p>Your team of 3 draws a niche topic and gives a short TED-style talk together. The judges grade it.</p><div class="mic" aria-hidden="true"><i style="height:14px"></i><i style="height:26px;animation-delay:-.2s"></i><i style="height:18px;animation-delay:-.5s"></i><i style="height:28px;animation-delay:-.7s"></i><i style="height:12px;animation-delay:-.3s"></i><i style="height:22px;animation-delay:-.6s"></i></div></div>
    <div class="seg"><div class="no">Segment 02</div><h4>Pitch Deck Roulette</h4><p>Spin for an absurd product, then take 10 minutes to prepare a serious 3-minute business pitch for it.</p><div class="roul" id="roul"><div>Spinning…</div></div></div>
    <div class="seg"><div class="no">Segment 03</div><h4>Speed Scrabble</h4><p>One shared pool of 15–20 letters, a 5-minute timer, and the whole team building interlocking words. Highest tile score wins. No waiting for turns.</p><div class="tiles" id="tiles"></div><div class="timer5"><svg class="ring" viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="4"/><circle class="f" cx="22" cy="22" r="20" fill="none" stroke="#f2c230" stroke-width="4" transform="rotate(-90 22 22)"/></svg>5:00 on the clock</div></div>
   </div>
-  <div class="sum">Each segment ranks the four Houses. The ranking points from all three segments are added together, and the highest total wins the Escalation Desk.</div>
+  <div class="sum">Each House sends one team of 3, and the same three take part in all three segments together. Every segment is graded with marks, the marks are added up, and the highest total wins the Escalation Desk.</div>
  </div>
 </div></section>
 <div class="ribbon"></div>
@@ -459,7 +459,7 @@ footer img{height:44px}
   <div class="rv">
    <p class="lede" style="margin-bottom:6px;color:#fff;font-size:21px">One House lifts the Cup at the closing ceremony on <b>Saturday 26 December</b>. It goes to the House that wins the most competitions <b>and</b> shows the most active participation, support and creativity.</p>
    <div class="pillars">
-    <div class="pillar"><div class="pi" style="background:var(--gold);color:var(--p3)">2·1</div><div><h4>Competitions won</h4><p>2 points for winning a competition, 1 for runner-up.</p></div></div>
+    <div class="pillar"><div class="pi" style="background:var(--gold);color:var(--p3)">28</div><div><h4>Competitions won</h4><p>Each competition carries its own points: the winner takes them all, the runner-up gets half. Cricket 7, Football 5, Tug of War 3, Escalation Desk 3, Badminton 2 + 2, Men's Table Tennis 2, and 1 each for Women's Table Tennis, Chess, Carrom and Snakes &amp; Ladders. 28 in total.</p></div></div>
     <div class="pillar"><div class="pi" style="background:var(--teal);color:#1d0430">✋</div><div><h4>Active participation</h4><p>How many of your House turn up, sign up and take part. Women's participation is especially appreciated and counts in the judging.</p></div></div>
     <div class="pillar"><div class="pi" style="background:var(--hot)">📣</div><div><h4>Support &amp; creativity</h4><p>Chants, banners, House colours, decor and anything creative your House brings to the side-lines.</p></div></div>
    </div>
@@ -556,14 +556,14 @@ const ic={
 };
 const T='<span style="color:#ff8fa3">to confirm</span>';
 const cards=[
- {i:'futsal',n:'Football',tag:'7-a-side futsal',f:'<b>League + final.</b> Every House plays the other three once (6 matches, 20 minutes each). The top two on points meet in the final.',
-  c:['Football'],x:[['Where','Common Grounds'],['Per House','Main 7–8, plus substitutes and reserves']]},
+ {i:'futsal',n:'Football',tag:'5-a-side futsal',f:'<b>League + final.</b> Every House plays the other three once (6 matches, 20 minutes each). The top two on points meet in the final.',
+  c:['Football'],x:[['Where','Common Grounds'],['Per House','Main 5, plus 2 substitutes']]},
  {i:'cricket',n:'Cricket',tag:'Wall-and-side court cricket',f:'<b>League + final.</b> Every House plays the other three once (6 matches, 6 overs a side). The top two play an 8-over final.',
-  c:['Cricket'],x:[['Where','Common Grounds'],['Per House','Main 7–8, plus substitutes and reserves']]},
+  c:['Cricket'],x:[['Where','Common Grounds'],['Per House','Main 7, plus 1 reserve']]},
  {i:'badminton',n:'Badminton',tag:"Doubles · women's and men's",f:'<b>League + final in each division.</b> Each House enters one pair. Every pair plays the other three once, and the top two meet in the final.',
-  c:["Women's Badminton","Men's Badminton"],x:[['Where','Common Grounds'],['Per House',"1 women's pair + 1 men's pair"]]},
- {i:'tt',n:'Table Tennis',tag:"Doubles · women's and men's",f:'<b>League + final, same night.</b> Each House enters one pair per division. Every pair plays the other three once, and the top two meet in the final.',
-  c:["Women's Table Tennis","Men's Table Tennis"],x:[['Where','Smoke Area'],['Per House',"1 women's pair + 1 men's pair"]]},
+  c:["Women's Badminton","Men's Badminton"],x:[['Where','Common Grounds'],['Per House',"1 women's pair + 1 men's pair, each with 1 reserve"]]},
+ {i:'tt',n:'Table Tennis',tag:"Women's singles · men's doubles",f:'<b>League + final, same night.</b> Each House enters one player (women) and one pair (men). Every player or pair plays the other three once, and the top two meet in the final.',
+  c:["Women's Table Tennis","Men's Table Tennis"],x:[['Where','Smoke Area'],['Per House',"Women: 1 player + 1 reserve. Men: 1 pair + 1 reserve"]]},
  {i:'chess',n:'Chess',tag:'One player per House',f:'<b>League + final, same night.</b> Every player meets the other three once (6 games at 10 minutes). The top two play the final at 10 minutes + 5 seconds a move.',
   c:['Chess'],x:[['Where','Smoke Area'],['Per House','1 player']]},
  {i:'carrom',n:'Carrom',tag:'Doubles · one pair per House',f:'<b>League + final, same night.</b> Every pair plays the other three once, and the top two meet in the final.',
@@ -571,8 +571,8 @@ const cards=[
  {i:'snakes',n:'Snakes & Ladders',tag:'',cls:'human',mega:'Human-size',f:'<b>You are the game piece.</b> A giant flex-print board on the floor and a huge pillow dice. One person from each House stands on the board and moves square by square. First to the finish wins.',
   c:['Snakes & Ladders'],x:[['Where','Smoke Area'],['Per House','1 human game piece'],['Rules','Standard Snakes & Ladders']]},
  {i:'tug',n:'Tug of War',tag:'House against House',cls:'tug',nw:1,f:'<b>League + final.</b> Every House pulls against the other three once. The top two meet in a best-of-3 final pull on Finale Saturday.',
-  c:['Tug of War'],x:[['Where','Common Grounds'],['Per House','Team size '+T]]},
- {i:'desk',n:'Escalation Desk',tag:'Speaking · Pitching · Words',nw:1,f:'<b>Three segments, one score.</b> Prompt Speaking, Pitch Deck Roulette and Speed Scrabble. Points from every segment add up.',
+  c:['Tug of War'],x:[['Where','Common Grounds'],['Per House','Team of 6']]},
+ {i:'desk',n:'Escalation Desk',tag:'Speaking · Pitching · Words',nw:1,f:'<b>Three segments, one score.</b> Prompt Speaking, Pitch Deck Roulette and Speed Scrabble. Every segment is graded, and the total marks pick the winner.',
   c:['Escalation Desk'],x:[['Where','Gaming Area'],['Per House','Team of 3']],link:'#desk'}
 ];
 function whenRows(c){return SC.filter(r=>c.c.includes(String(r[2]).trim())).map(r=>{const d=parseInt(r[0]);return [r[1],dow(d)+' '+d+' Dec · '+range(r[3],r[4])]})}
@@ -594,18 +594,18 @@ document.getElementById('tiles').innerHTML=L.map((c,i)=>`<span class="tile" styl
 /* rulebook */
 const RR=true;
 const RB=[
- {k:'futsal',n:'Football',sub:'7-a-side futsal · Common Grounds',rr:RR,flow:[['League','Every House plays the other three once: 6 matches of 20 minutes (two 10-minute halves)'],['Table','Points decide the top two'],['Final','30 minutes (two 15-minute halves)']],
+ {k:'futsal',n:'Football',sub:'5-a-side futsal · Common Grounds',rr:RR,flow:[['League','Every House plays the other three once: 6 matches of 20 minutes (two 10-minute halves)'],['Table','Points decide the top two'],['Final','30 minutes (two 15-minute halves)']],
   pts:[['3','Win','w'],['1','Draw','d'],['0','Loss','l']],
-  rules:[['Squads','Main 7–8 per House, plus substitutes and reserves'],['Level on points','Goal difference, then goals scored, then head-to-head'],['Still level for 2nd','3-kick sudden-death shoot-out'],['Man of the Tournament','PKR 10,000 for the standout player']]},
+  rules:[['Squads','Main 5 per House, plus 2 substitutes'],['Level on points','Goal difference, then goals scored, then head-to-head'],['Still level for 2nd','3-kick sudden-death shoot-out'],['Man of the Tournament','PKR 10,000 for the standout player']]},
  {k:'cricket',n:'Cricket',sub:'Wall-and-side court cricket · Common Grounds',rr:RR,flow:[['League','6 matches, 6 overs a side, about 30 minutes each'],['Table','Points, then net run rate'],['Final','8 overs a side, about 45 minutes']],
   pts:[['2','Win','w'],['1','Tie / no result','d'],['0','Loss','l']],
-  rules:[['6 runs','Ball hits the side or back wall on the full'],['4 runs','Ball hits the wall after a bounce'],['Running','Only when the side wall is hit after a bounce'],['Out','Bowled, caught, run out, stumped. Caught off a wall or net on the full is out'],['On the field','6 players with rolling substitutes'],['Super over','2 batters, 1 bowler, 6 balls; still tied: most 6s, then a boundary shoot-out'],['Man of the Tournament','PKR 10,000 for the standout player']]},
+  rules:[['6 runs','Ball hits the side or back wall on the full'],['4 runs','Ball hits the wall after a bounce'],['Running','Only when the side wall is hit after a bounce'],['Out','Bowled, caught, run out, stumped. Caught off a wall or net on the full is out'],['Squads','7 per House, plus 1 reserve'],['Super over','2 batters, 1 bowler, 6 balls; still tied: most 6s, then a boundary shoot-out'],['Man of the Tournament','PKR 10,000 for the standout player']]},
  {k:'badminton',n:'Badminton',sub:"Doubles · women's and men's divisions",rr:RR,flow:[["Women's",'Sat 19 Dec: league and final'],["Men's league",'Sun 20 Dec: 6 matches'],["Men's final",'Sat 26 Dec, Finale Saturday']],
   pts:[['2','Win','w'],['0','Loss','l']],
-  rules:[['Entry','One pair per House in each division'],['League games','One game to 15 points, win by 2, cap 21'],['Finals','One game to 21 points, win by 2, cap 30'],['Either partner','May hit; no alternating'],['Serve','Underhand, below the waist, diagonally'],['Rally scoring','Even score serves from the right, odd from the left'],['Level on points','Head-to-head, then point difference']]},
+  rules:[['Entry','One pair per House in each division, plus 1 reserve each'],['League games','One game to 15 points, win by 2, cap 21'],['Finals','One game to 21 points, win by 2, cap 30'],['Either partner','May hit; no alternating'],['Serve','Underhand, below the waist, diagonally'],['Rally scoring','Even score serves from the right, odd from the left'],['Level on points','Head-to-head, then point difference']]},
  {k:'tt',n:'Table Tennis',sub:"Doubles · women's and men's divisions · Smoke Area",rr:RR,flow:[["Women's",'Wed 16 Dec night: league and final'],["Men's",'Wed 23 Dec night: league and final']],
   pts:[['2','Win','w'],['0','Loss','l']],
-  rules:[['Entry','One pair per House in each division'],['League','Best of 3 games to 11, win by 2'],['Final','Best of 5 games to 11'],['Partners','Hit the ball in turn'],['Serve','2 points each, right half to right half, bounce once on each side'],['Level on points','Head-to-head, then game difference']]},
+  rules:[['Entry',"Women: 1 player + 1 reserve. Men: 1 pair + 1 reserve"],['League','Best of 3 games to 11, win by 2'],['Final','Best of 5 games to 11'],['Partners','Hit the ball in turn'],['Serve','2 points each, right half to right half, bounce once on each side'],['Level on points','Head-to-head, then game difference']]},
  {k:'chess',n:'Chess',sub:'One player per House · Smoke Area',rr:RR,flow:[['3 rounds','6 games, two boards at a time, 10 minutes each'],['Table','Points decide the top two'],['Final','Same night, 10 minutes + 5 seconds a move']],
   pts:[['2','Win','w'],['1','Draw','d'],['0','Loss','l']],
   rules:[['Colours','Drawn by lot in the league; the higher-placed House picks in the final'],['Touch-move','Touch a piece, move that piece'],['Level on points','Head-to-head, then most wins, then a 3-minute blitz play-off'],['Drawn final','3-minute blitz, colours reversed'],['Still drawn','1-minute Armageddon; Black wins on a draw']]},
@@ -616,10 +616,9 @@ const RB=[
   rules:[['Board','Giant flex print laid on the floor'],['Dice','A huge pillow dice, rolled by the game piece'],['Rules','Standard Snakes & Ladders'],['Side-lines','Houses cheer from outside the board']]},
  {k:'tug',n:'Tug of War',sub:'House against House · Common Grounds',rr:RR,flow:[['League','Every House pulls against the other three once'],['Table','Points decide the top two'],['Final','Best of 3 pulls']],
   pts:[['2','Win','w'],['0','Loss','l']],
-  rules:[['Win a pull','Drag the rope\'s centre mark over your side\'s line'],['Grip','Hands only; no wrapping the rope around hands or body'],['Stay up','No sitting or lying on the ground while pulling'],['Shoes','Closed shoes; no spikes'],['Team size','To be confirmed by the organisers'],['Level on points','A deciding pull between the tied Houses']]},
- {k:'desk',n:'Escalation Desk',sub:'Team of 3 per House · Gaming Area',flow:[['Prompt Speaking','2 speakers draw a niche topic and give a short TED-style talk'],['Pitch Deck Roulette','10 minutes to prepare a serious 3-minute pitch for an absurd product'],['Speed Scrabble','5 minutes to build interlocking words from one shared letter pool']],
-  pts:[['4','1st in a segment','w'],['3','2nd','d'],['2','3rd','d'],['1','4th','l']],
-  rules:[['Overall','Points from all three segments add up; highest total wins'],['Judging','3 judges score speaking and pitching'],['Pitch scoring','Clarity, persuasion, creativity and delivery'],['Scrabble words','Standard English words, no proper nouns, standard tile values'],['Interlocking','Every word must connect to the grid'],['Tie-break','Prompt Speaking score']],
+  rules:[['Win a pull','Drag the rope\'s centre mark over your side\'s line'],['Grip','Hands only; no wrapping the rope around hands or body'],['Stay up','No sitting or lying on the ground while pulling'],['Shoes','Closed shoes; no spikes'],['Team size','6 per House'],['Level on points','A deciding pull between the tied Houses']]},
+ {k:'desk',n:'Escalation Desk',sub:'Team of 3 per House · Gaming Area',flow:[['Prompt Speaking','Your team of 3 draws a niche topic and gives a short TED-style talk together'],['Pitch Deck Roulette','10 minutes to prepare a serious 3-minute pitch for an absurd product'],['Speed Scrabble','5 minutes to build interlocking words from one shared letter pool']],
+  rules:[['Team','The same 3 players take part together in all three segments'],['Overall','Each segment is graded with marks; total marks decide the winner'],['Judging','Judges grade every segment'],['Pitch scoring','Clarity, persuasion, creativity and delivery'],['Scrabble words','Standard English words, no proper nouns, standard tile values'],['Interlocking','Every word must connect to the grid'],['Tie-break','Prompt Speaking score']],
   chips:['Topic ideas for Prompt Speaking',['The Indus script: a writing system nobody can read yet','How the shipping container rebuilt the world economy','Why the number zero changed everything','What chess engines taught grandmasters about creativity','The paradox of choice','Biomimicry: machines that copy nature','How a language survives: what Urdu borrowed and why','The attention economy: who earns from your scroll','Night owls and early birds: the science of body clocks',"Lahore's lost canals and what cities forget"]]}
 ];
 const HC=[['#f7f5f0','W','#1b1b1b'],['#141414','B','#fff'],['#9b6be0','P','#fff'],['#f2c230','G','#2a1a00']];
