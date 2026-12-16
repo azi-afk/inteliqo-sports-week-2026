@@ -7,7 +7,8 @@ const e3=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt
 const chip=h=>h?`<span class="hc" style="background:${HSC[h][0]};color:${HSC[h][1]}">${h}</span>`:'';
 const PKT=(d,h,m)=>Date.UTC(2026,11,d,h-5,m||0);
 const ptm=x=>{const m=String(x||'').trim().match(/^(\d{1,2})(?::(\d{2}))?(?::\d{2})?\s*([AaPp])/);if(!m)return null;let h=+m[1]%12;if(/[Pp]/.test(m[3]))h+=12;return [h,+(m[2]||0)]};
-const NS=x=>x.night?`🌙 ${new Date(PKT(x.a23?x.d:x.d-1,12)).toLocaleDateString('en-GB',{timeZone:'Asia/Karachi',weekday:'long'})} night shift`:'';
+const SD=x=>x.night&&!x.a23?x.d-1:x.d;
+const TK=ms=>{const t=new Date(ms+5*36e5);return t.getUTCHours()<6?t.getUTCDate()-1:t.getUTCDate()};
 const fD=ms=>new Date(ms).toLocaleDateString('en-GB',{timeZone:'Asia/Karachi',weekday:'short',day:'numeric',month:'short'});
 const fT=ms=>new Date(ms).toLocaleTimeString('en-US',{timeZone:'Asia/Karachi',hour:'numeric',minute:'2-digit'});
 const rel=ms=>{const m=Math.max(0,Math.round(ms/60000)),d=Math.floor(m/1440),h=Math.floor(m%1440/60),mm=m%60;return d?`${d} day${d>1?'s':''} ${h} h`:h?`${h} h ${mm} min`:`${mm} min`};
@@ -34,12 +35,17 @@ function mcRender(){document.querySelectorAll('#mc [data-mv]').forEach(b=>{const
   const games=D.sched.filter(x=>x.comp);const on=games.filter(x=>x.A<=now&&now<x.B);const nx=games.find(x=>x.A>now);
   if(!D.live)h+=`<div class="mc-card mc-quiet"><b>No match is live right now</b><span>When a match starts, the score shows here and updates every 30 seconds.</span></div>`;
   on.forEach(x=>{h+=`<div class="mc-card mc-row now"><div class="mc-when"><b>On now</b><small>${x.timed?e3(x.st)+(x.en?' – '+e3(x.en):''):'All day'}</small></div><div class="mc-what"><b>${e3(x.ev)}</b><small>${e3(x.v)}</small></div></div>`});
-  if(nx)h+=`<div class="mc-card mc-next"><div class="mc-lb">Next up · in ${rel(nx.A-now)}</div><h3>${e3(nx.ev)}</h3><div class="mc-meta">${nx.night?e3(NS(nx))+' · ':''}${fD(nx.A)}, ${nx.timed?e3(nx.st)+(nx.en?' – '+e3(nx.en):''):'All day'} · ${e3(nx.v)}</div><button class="pill" data-mv="sched">See the full schedule</button></div>`;
+  const tk=TK(now),tw=(x,k)=>SD(x)===k&&x.B>now,g1=games.filter(x=>tw(x,tk)),g2=games.filter(x=>SD(x)===tk+1);
+  const grp=(lab,k,L,first)=>`<div class="mc-card mc-next"><div class="mc-lb">${lab}${L.some(x=>x.night)?' night':''} · ${fD(PKT(k,12))}${first&&L[0].A>now?' · starts in '+rel(L[0].A-now):''}</div>${L.map(x=>`<div class="mc-gr${x.A<=now?' on':''}"><b>${x.timed?e3(x.st)+(x.en?' – '+e3(x.en):''):'All day'}</b><span><strong>${e3(x.ev)}</strong><small>${e3(x.v)}</small></span></div>`).join('')}</div>`;
+  if(g1.length)h+=grp(g1.some(x=>x.night)?'Tonight'.replace(' night',''):'Today',tk,g1,1).replace('Tonight night','Tonight');
+  if(g2.length)h+=grp('Tomorrow',tk+1,g2,!g1.length);
+  if(!g1.length&&!g2.length&&nx)h+=`<div class="mc-card mc-next"><div class="mc-lb">Next up · in ${rel(nx.A-now)}</div><h3>${e3(nx.ev)}</h3><div class="mc-meta">${fD(nx.A)}, ${nx.timed?e3(nx.st)+(nx.en?' – '+e3(nx.en):''):'All day'} · ${e3(nx.v)}</div></div>`;
+  h+=`<button class="pill" data-mv="sched" style="margin-top:6px">See the full schedule</button>`;
   const rec=D.results.slice(-3).reverse();if(rec.length)h+=`<div class="mc-lb" style="margin:22px 0 10px">Latest results</div>`+rec.map(resRow).join('')}
- else if(MC.view==='sched'){h+=`<div class="mc-card mc-quiet"><b>🌙 How night games work</b><span>Night games start at 11:59 PM on your night shift and run past midnight. A game at 2 or 3 AM is part of the night before, so it shows that night shift next to it.</span></div>`;let day=null;const nxt=D.sched.find(x=>x.comp&&x.A>now);
-  D.sched.forEach(x=>{if(x.d!==day){day=x.d;h+=`<div class="mc-day${x.A<=now&&now<PKT(x.d+1,0)?' today':''}">${fD(PKT(x.d,12))}${x.A<=now&&now<PKT(x.d+1,0)?' · Today':''}</div>`}
+ else if(MC.view==='sched'){h+=`<div class="mc-card mc-quiet"><b>How night games work</b><span>Night games start at 11:59 PM, during the night shift, and carry on after midnight. A game at 2 or 3 AM is listed under the same night as the game before it.</span></div>`;let day=null;const nxt=D.sched.find(x=>x.comp&&x.A>now);
+  const tk=TK(now);D.sched.forEach(x=>{const k=SD(x);if(k!==day){day=k;h+=`<div class="mc-day${k===tk?' today':''}">${fD(PKT(k,12))}${k===tk?' · Today':k===tk+1?' · Tomorrow':''}</div>`}
    const done=x.B<=now,live=x.A<=now&&now<x.B&&x.comp,game=!!x.comp;
-   h+=`<div class="mc-row${game?'':' bu'}${done?' done':''}${live?' now':''}"><div class="mc-when"><b>${x.timed?e3(x.st):game?'All day':''}</b><small>${x.en?'to '+e3(x.en):''}</small></div><div class="mc-what"><b>${e3(x.ev)}</b><small>${e3([x.v,NS(x)].filter(Boolean).join(' · '))}</small></div><div class="mc-st">${live?'<em class="on">On now</em>':x===nxt?'<em>Next</em>':done&&game?'<em class="d">Done</em>':''}</div></div>`})}
+   h+=`<div class="mc-row${game?'':' bu'}${done?' done':''}${live?' now':''}"><div class="mc-when"><b>${x.timed?e3(x.st):game?'All day':''}</b><small>${x.en?'to '+e3(x.en):''}</small></div><div class="mc-what"><b>${e3(x.ev)}</b><small>${e3(x.v)}</small></div><div class="mc-st">${live?'<em class="on">On now</em>':x===nxt?'<em>Next</em>':done&&game?'<em class="d">Done</em>':''}</div></div>`})}
  else if(MC.view==='res'){h+=D.results.length?D.results.slice().reverse().map(resRow).join(''):`<div class="mc-empty">No results yet. Scores appear here as soon as each match ends.</div>`}
  else{h+=`<div class="mc-houses">${HSN.map(x=>`<button data-h="${x}" class="${x===MC.h?'on':''}" style="--hc:${HSC[x][0]};--hk:${HSC[x][1]}">${x}</button>`).join('')}</div>`;
   const mine=D.lineups.filter(x=>x.h===MC.h);const by={};mine.forEach(x=>{(by[x.comp]=by[x.comp]||{fin:false,g:{}});(by[x.comp].g[x.g]=by[x.comp].g[x.g]||[]).push(x.n);if(x.fin)by[x.comp].fin=true});
