@@ -262,3 +262,4 @@ body.mc-open #mc .mc-in{transform:none}
 .mc-gr strong{display:block;font:900 22px/1.1 var(--display);font-stretch:70%;text-transform:uppercase;color:#fff}.mc-gr small{color:#cdbfe6;font-size:14px}
 .mc-gr.on b{color:#ff4d6d}
 @media (max-width:600px){.mc-gr{grid-template-columns:1fr;gap:4px}}
+.mc-g span.tg{border-color:#f2c230}.mc-g span i{font-style:normal;margin-left:7px;padding:1px 6px;border-radius:99px;background:#f2c230;color:#1d0430;font:800 10px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.05em}
