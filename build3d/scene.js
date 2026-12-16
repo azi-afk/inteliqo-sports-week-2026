@@ -35,7 +35,7 @@ const FINISH_T=.872;
 const SIGNS=['HYDRATE','GO PURPLE','GOLD RUSH','WHITE OUT','BLACK OPS','CHEER LOUDER','NO WALKING','WOMEN WELCOME','FOR THE HOUSE','NEARLY THERE'];
 
 /* ---------------- sport info for the side panel ---------------- */
-const SC=[[16,"Women's Table Tennis",'tt','11:59 PM–3 AM · night shift','Smoke Area'],[17,'Chess','chess','11:59 PM–3 AM · night shift','Smoke Area'],[17,'Snakes & Ladders','snakes','3–4 AM after Chess · same night','Smoke Area'],[19,"Women's Badminton",'badminton','12:30–2 PM','Common Grounds'],[19,'Football league','football','1–5 PM','Common Grounds'],[20,'Cricket league','cricket','12–5 PM','Common Grounds'],[20,"Men's Badminton league",'badminton','1–4 PM','Common Grounds'],[22,"Men's Table Tennis",'tt','11:59 PM–3 AM · night shift','Smoke Area'],[22,'Carrom','carrom','2–4 AM · same night','Gaming Area'],[24,'Escalation Desk','desk','from 11:59 PM · night shift','Gaming Area'],[26,'Cricket final','cricket','12–2:30 PM','Common Grounds'],[26,'Tug of War final','tug','12–2:30 PM','Common Grounds'],[26,'Football final','football','2:30–3 PM','Common Grounds'],[26,"Men's Badminton final",'badminton','3:30–4 PM','Common Grounds'],[26,'Closing ceremony & House Cup','cup','4–5 PM','Common Grounds']];
+const SC=[[16,"Women's Table Tennis",'tt','11:59 PM–3 AM · night shift','Gaming Area'],[17,'Chess','chess','11:59 PM–3 AM · night shift','Gaming Area'],[17,'Snakes & Ladders','snakes','3–4 AM after Chess · same night','Gaming Area'],[19,"Women's Badminton",'badminton','12:30–2 PM','Common Grounds'],[19,'Football league','football','1–5 PM','Common Grounds'],[20,'Cricket league','cricket','12–5 PM','Common Grounds'],[20,"Men's Badminton league",'badminton','1–4 PM','Common Grounds'],[22,"Men's Table Tennis",'tt','11:59 PM–3 AM · night shift','Gaming Area'],[22,'Carrom','carrom','2–4 AM · same night','Gaming Area'],[24,'Escalation Desk','desk','from 11:59 PM · night shift','Gaming Area'],[26,'Cricket final','cricket','12–2:30 PM','Common Grounds'],[26,'Tug of War final','tug','12–2:30 PM','Common Grounds'],[26,'Football final','football','2:30–3 PM','Common Grounds'],[26,"Men's Badminton final",'badminton','3:30–4 PM','Common Grounds'],[26,'Closing ceremony & House Cup','cup','4–5 PM','Common Grounds']];
 const DOW=d=>['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][(d+1)%7];
 const SP={
  football:{n:'Football',tag:'5-a-side futsal',f:'Every House plays the other three once: 6 matches of 20 minutes. The top two on points meet in the final.',x:[['Per House','Main 5, plus 2 substitutes'],['House Cup points','5 for the winner, 2.5 for runner-up']],open:'events'},
@@ -49,7 +49,7 @@ const SP={
  desk:{n:'Escalation Desk',tag:'Speaking · Pitching · Words · new',f:'Prompt Speaking, Pitch Deck Roulette and Speed Scrabble. The same team of 3 plays all three together. Each segment is graded and total marks pick the winner.',x:[['Per House','Team of 3'],['House Cup points','3 for the winner, 1.5 for runner-up']],open:'desk'},
  cup:{n:'House Cup',tag:'Closing ceremony · Sat 26 Dec',f:'28 points are up for grabs across the competitions: the winner takes the full amount and the runner-up gets half. Cricket 7, Football 5, Tug of War 3, Escalation Desk 3, Badminton 2 + 2, Men\'s Table Tennis 2, and 1 each for the rest. On top of that: active participation, support and creativity. Women\'s participation counts in the judging.',x:[['Prizes','Trophies · certificates · PKR 10,000 × 2 Man of the Tournament']],open:'cup'}
 };
-const WHERE={football:'Common Grounds',cricket:'Common Grounds',badminton:'Common Grounds',tt:'Smoke Area',chess:'Smoke Area',carrom:'Gaming Area',snakes:'Smoke Area',tug:'Common Grounds',desk:'Gaming Area',cup:'Common Grounds'};
+const WHERE={football:'Common Grounds',cricket:'Common Grounds',badminton:'Common Grounds',tt:'Gaming Area',chess:'Gaming Area',carrom:'Gaming Area',snakes:'Gaming Area',tug:'Common Grounds',desk:'Gaming Area',cup:'Common Grounds'};
 
 /* ---------------- renderer ---------------- */
 const narrow=()=>innerWidth<760;
@@ -305,7 +305,7 @@ football(g){const nets={};const turf=lines(1100,660,'#2f7a43',(x,w,h)=>{for(let 
   if(u>=10.4){const k=.12;ball.position.lerp(new V3(0,.3,0),k);net.position.x=dir*.9}
   const pg=Math.ceil(seg/2)+(!odd&&u>5.85?1:0),gg=Math.floor(seg/2)+(odd&&u>5.85?1:0),hot=u>5.85&&u<10.4;
   board(pg%10,gg%10,hot?(odd?'GOAL · RONALDO 7 · SIUUU!':'GOAL · MESSI 10'):'LIVE · PURPLE v GOLD',hot)});
- banner(g,'FOOTBALL','7-A-SIDE FUTSAL · COMMON GROUNDS')},
+ banner(g,'FOOTBALL','5-A-SIDE FUTSAL · COMMON GROUNDS')},
 cricket(g){const fT=tex(1024,1024,(x,w,h)=>{for(let i=0;i<16;i++){x.fillStyle=i%2?'#2f7a43':'#368a4c';x.fillRect(0,i*h/16,w,h/16)}});
  const field=new THREE.Mesh(new THREE.CircleGeometry(12,72),new THREE.MeshLambertMaterial({map:fT}));field.rotation.x=-Math.PI/2;field.position.y=.03;g.add(field);
  const rope=new THREE.Mesh(new THREE.TorusGeometry(11.6,.08,6,120),lam(0xf7f5f0));rope.rotation.x=Math.PI/2;rope.position.y=.09;g.add(rope);
@@ -366,7 +366,7 @@ tt(g){const tops=[];for(const s of[-1,1]){const tg=new THREE.Group();tg.position
   for(const [p,c] of[[a,0xe0313f],[b,0x141414]]){const pad=cyl(.2,.2,.03,c,12);pad.rotation.z=Math.PI/2;pad.position.set(0,1.5,.6);p.add(pad)}
   const ball=new THREE.Mesh(new THREE.SphereGeometry(.045,10,8),basic(0xffffff));tg.add(ball);tops.push([ball,s]);g.add(tg)}
  anim.push(t=>tops.forEach(([b,s])=>{const c=(t*(s>0?1.1:1.3)+(s>0?0:.4))%2,dir=c<1?1:-1,q=c%1;const x=lerp(-1.6*dir,1.6*dir,q);const bounce=q<.55?.85+Math.sin(q/.55*Math.PI)*.35:.85+Math.sin((q-.55)/.45*Math.PI)*.3;b.position.set(x,bounce,Math.sin(t*2+s)*.3)}));
- banner(g,'TABLE TENNIS','DOUBLES · SMOKE AREA')},
+ banner(g,'TABLE TENNIS','SINGLES & DOUBLES · GAMING AREA')},
 chess(g){const n=8,sq=1.5;const bt=tex(512,512,(x,w,h)=>{const c=w/8;for(let i=0;i<8;i++)for(let j=0;j<8;j++){x.fillStyle=(i+j)%2?'#2e0848':'#efe6d2';x.fillRect(i*c,j*c,c,c)}});
  const base=box(n*sq+1,.3,n*sq+1,0xb8860b);base.position.y=.15;g.add(base);const top=groundPlane(n*sq,n*sq,bt);top.position.y=.31;g.add(top);
  const prof={pawn:[[0,0],[.45,0],[.45,.12],[.25,.2],[.18,.7],[.3,.78],[0,.78]],rook:[[0,0],[.5,0],[.5,.15],[.32,.25],[.32,1.0],[.42,1.05],[.42,1.3],[0,1.3]],bishop:[[0,0],[.48,0],[.48,.14],[.26,.25],[.2,1.1],[.3,1.3],[.12,1.55],[0,1.62]],queen:[[0,0],[.52,0],[.52,.15],[.28,.28],[.22,1.3],[.42,1.55],[.3,1.7],[0,1.82]],king:[[0,0],[.52,0],[.52,.15],[.3,.28],[.24,1.4],[.4,1.6],[.2,1.75],[0,1.78]]};
@@ -383,7 +383,7 @@ carrom(g){const S=9;const frame=box(S+1.2,.6,S+1.2,0x7a4a1f);frame.position.y=.6
  const striker=cyl(.42,.42,.13,0xf2c230,18);g.add(striker);const pl=person(HOUSES[2]);pl.position.set(0,0,S/2+1.8);pl.rotation.y=Math.PI;g.add(pl);
  const hit=coins[3],home=hit.position.clone();
  anim.push(t=>{const c=(t*.35)%1;if(c<.3){striker.position.set(Math.sin(t*2)*.6,1,3.6)}else if(c<.5){const q=(c-.3)/.2;striker.position.set(0,1,lerp(3.6,home.z+.6,q))}else{striker.position.set(0,1,home.z+.6);const q=Math.min(1,(c-.5)/.4);hit.position.set(home.x+q*2.8,1,home.z-q*2.8);if(c>.95)hit.position.copy(home)}});
- banner(g,'CARROM','DOUBLES · GAMING AREA')},
+ banner(g,'CARROM','SINGLES · GAMING AREA')},
 snakes(g){const S=13;const bt=tex(1000,1000,(x,w,h)=>{const c=w/10;const col=['#f2c230','#9b6be0','#f7f5f0','#ff4d6d','#3ee0c5'];for(let r=0;r<10;r++)for(let i=0;i<10;i++){x.fillStyle=col[(r+i)%5];x.fillRect(i*c,(9-r)*c,c,c);const n=r*10+(r%2?10-i:i+1);x.fillStyle='rgba(29,4,48,.75)';x.font=`900 ${c*.32}px ${FONT}`;x.fillText(n,i*c+6,(9-r)*c+c*.34)}
   const snake=(pts,cl)=>{x.strokeStyle=cl;x.lineWidth=c*.28;x.lineCap='round';x.beginPath();x.moveTo(...pts[0]);for(let i=1;i<pts.length;i+=2)x.quadraticCurveTo(...pts[i],...pts[i+1]);x.stroke();x.fillStyle=cl;x.beginPath();x.arc(...pts[0],c*.24,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(pts[0][0]-6,pts[0][1]-5,5,0,7);x.arc(pts[0][0]+6,pts[0][1]-5,5,0,7);x.fill()};
   snake([[250,120],[420,260],[300,420],[180,580],[330,760]],'#2e7d32');snake([[780,250],[620,420],[760,560],[900,700],[700,880]],'#1d0430');snake([[520,520],[420,620],[520,700],[620,780],[480,930]],'#e65100');
@@ -412,7 +412,7 @@ desk(g){const stage=box(14,.6,8,0x2e0848);stage.position.y=.3;g.add(stage);const
   const words=prods[i%prods.length].toUpperCase().split(' ');let line='',y=200;for(const wd of words){if(x.measureText(line+wd).width>w-96){x.fillText(line,48,y);line='';y+=82}line+=wd+' '}x.fillText(line,48,y);x.fillStyle='#9b6be0';x.fillRect(48,h-80,(i%5+1)/5*(w-96),18);scr.needsUpdate=true};
  const tiles='SPEAKPITCHSPELL'.split('');tiles.forEach((c,i)=>{const t=plane(.8,.8,textTex(c,{w:128,h:128,bg:'#f7f5f0',fg:'#1d0430',border:false,size:90}));t.position.set(-5.5+i*.78,2.9+Math.sin(i)*.2,2.4);g.add(t);anim.push(tt=>{t.position.y=2.9+Math.sin(tt*2+i*.6)*.25})});
  anim.push(t=>{const i=Math.floor(t/2.6);if(i!==last){last=i;draw(i)}});
- banner(g,'ESCALATION DESK','FRI 25 DEC · FROM 12 AM',10.5,16)},
+ banner(g,'ESCALATION DESK','THU 24 DEC · FROM 11:59 PM',10.5,16)},
 cup(g){const pl=[[2.6,.8,0x2e0848],[2,.8,0x3b0f5c],[1.5,.8,0x4a2266]];let y=0;pl.forEach(([r,h,c])=>{const m=cyl(r,r,h,c,24);m.position.y=y+h/2;g.add(m);y+=h});
  const gold=new THREE.MeshStandardMaterial({color:0xf2c230,metalness:.85,roughness:.25,emissive:0x5a3c00,emissiveIntensity:.6});
  const tro=new THREE.Group();tro.position.y=y;g.add(tro);
