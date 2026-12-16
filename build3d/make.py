@@ -25,13 +25,13 @@ pin='<svg class="pin {c}" viewBox="0 0 70 20" aria-hidden="true"><defs><linearGr
 
 tabdef=[(0,'Start','0-0'),(1,'Standings','1-1'),(2,'How it works','2-2'),(3,'Dates','3-3'),(4,'Venues','4-4'),(None,'Sports','5-14'),(15,'House Cup','15-15'),(16,'Finish','16-16')]
 chev='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-tabs=''.join((f'<button data-go="{i}" data-r="{r}">{n}</button>' if i is not None else f'<button id="spBtn" data-r="{r}" aria-expanded="false" aria-controls="spMenu">{n}{chev}</button>') for i,n,r in tabdef)
+tabs0=''.join((f'<button data-go="{i}" data-r="{r}">{n}</button>' if i is not None else f'<button id="spBtn" data-r="{r}" aria-expanded="false" aria-controls="spMenu">{n}{chev}</button>') for i,n,r in tabdef)
 spk=[(6,'futsal','Football'),(7,'cricket','Cricket'),(8,'badminton','Badminton'),(9,'tt','Table Tennis'),(10,'chess','Chess'),(11,'carrom','Carrom'),(12,'snakes','Snakes & Ladders'),(13,'tug','Tug of War'),(14,'desk','Escalation Desk')]
 spmenu='<button class="all" data-go="5"><b>All nine competitions</b><small>How the league works</small></button><div class="spg">'+''.join(f'<button data-go="{i}"><svg viewBox="0 0 48 48">{ic[k]}</svg><b>{html.escape(n)}</b></button>' for i,k,n in spk)+'</div>'
 
 pins=''.join(pin.format(c=c) for c in 'abcd')
-tabs+='<button class="mct" data-mc="live"><i aria-hidden="true"></i>Matches</button>'
-tabs+='<button class="mct" data-mc="lu">Line-ups</button>'
+_t=tabs0.split('</button>',1)
+tabs=_t[0]+'</button><button class="mct" data-open="rules" data-rules="1">Rules</button><button class="mct" data-mc="live"><i aria-hidden="true"></i>Matches</button><button class="mct" data-mc="lu">Line-ups</button>'+_t[1]
 import json
 NAVT=json.dumps(['Start','Standings','Win your House first','The calendar','Venues','The competitions','Football','Cricket','Badminton','Table Tennis','Chess','Carrom','Snakes & Ladders','Tug of War','Escalation Desk','House Cup','Finish'])
 STOPLIST=[(0,'00K','Start','Who we are and what is next',0),(1,'05K','Win your House first','How the two stages work',1),(2,'08K','The calendar','Every date, 8 to 26 December',2),(3,'11K','Venues','Where to show up',3),(4,'14K','The competitions','Nine ways to win',4),(13,'36K','Escalation Desk','Speak, pitch, spell',5),(14,'39K','House Cup','How one House lifts it',6),(15,'40K','Standings','Who is winning right now',6),(16,'42.195K','Finish','Rulebook and contacts',7)]
