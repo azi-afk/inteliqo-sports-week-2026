@@ -43,13 +43,14 @@ function mcRender(){document.querySelectorAll('#mc [data-mv]').forEach(b=>{const
   const mine=D.lineups.filter(x=>x.h===MC.h);const by={};mine.forEach(x=>{(by[x.comp]=by[x.comp]||{fin:false,g:{}});(by[x.comp].g[x.g]=by[x.comp].g[x.g]||[]).push(x.n);if(x.fin)by[x.comp].fin=true});
   const ks=Object.keys(by).sort((a,b)=>(a==='House squad')-(b==='House squad'));h+=ks.length?`<div class="mc-lus">${ks.map(k=>`<div class="mc-card mc-lu"><div class="mc-luh"><b>${e3(k)}</b><em class="${by[k].fin?'f':''}">${k==='House squad'?by[k].g.Main.length+' members':by[k].fin?'Final line-up':'Draft'}</em></div>${['Main','Substitutes','Reserves'].filter(g=>by[k].g[g]).map(g=>`<div class="mc-g"><small>${g}</small><div>${by[k].g[g].map(n=>`<span>${e3(n)}</span>`).join('')}</div></div>`).join('')}</div>`).join('')}</div>`
    :`<div class="mc-empty">No line-ups for ${MC.h} House yet. They show here as soon as the House submits them.</div>`}
- mcB.innerHTML=h}
+ mcB.innerHTML=h;
+ if(MC.view==='sched'&&!MC.jumped&&D.sched.length){MC.jumped=1;const t=mcB.querySelector('.mc-day.today')||(mcB.querySelector('.mc-row em:not(.d)')||{}).closest?.('.mc-row');if(t){let p=t;if(!t.classList.contains('mc-day')){p=t.previousElementSibling;while(p&&!p.classList.contains('mc-day'))p=p.previousElementSibling;p=p||t}requestAnimationFrame(()=>{mcB.scrollTop=p.offsetTop-mcB.offsetTop-8})}}}
 function resRow(r){const A=parseFloat(r.sa),Bv=parseFloat(r.sb);const wa=A>Bv,wb=Bv>A;return `<div class="mc-card mc-res"><div class="mc-comp">${e3(r.comp)}${r.round?' · '+e3(r.round):''}</div><div class="mc-sb sm"><div class="${wa?'w':''}">${chip(r.a)}</div><b class="${wa?'w':''}">${e3(r.sa)}</b><span>–</span><b class="${wb?'w':''}">${e3(r.sb)}</b><div class="${wb?'w':''}">${chip(r.b)}</div></div>${r.note?`<div class="mc-meta">${e3(r.note)}</div>`:''}</div>`}
 let mcTimer=0;
-function openMC(v){if(v)MC.view=v;document.body.classList.add('mc-open');mcEl.setAttribute('aria-hidden','false');mcRender();mcPull();clearInterval(mcTimer);mcTimer=setInterval(mcPull,30000);setTimeout(()=>{const b=mcEl.querySelector('.mc-seg .on');b&&b.focus({preventScroll:true})},50)}
+function openMC(v){if(v)MC.view=v;MC.jumped=0;document.body.classList.add('mc-open');mcEl.setAttribute('aria-hidden','false');mcRender();mcPull();clearInterval(mcTimer);mcTimer=setInterval(mcPull,30000);setTimeout(()=>{const b=mcEl.querySelector('.mc-seg .on');b&&b.focus({preventScroll:true})},50)}
 function closeMC(){document.body.classList.remove('mc-open');mcEl.setAttribute('aria-hidden','true');clearInterval(mcTimer)}
 document.addEventListener('click',e=>{const o=e.target.closest('[data-mc]');if(o){e.preventDefault();if(typeof map!=='undefined')map.classList.remove('on');openMC(o.dataset.mc);return}
- const v=e.target.closest('#mc [data-mv]');if(v){MC.view=v.dataset.mv;mcRender();mcB.scrollTop=0;return}
+ const v=e.target.closest('#mc [data-mv]');if(v){MC.view=v.dataset.mv;MC.jumped=0;mcB.scrollTop=0;mcRender();return}
  const hb=e.target.closest('#mc [data-h]');if(hb){MC.h=hb.dataset.h;mcRender()}});
 document.getElementById('mcBack').addEventListener('click',closeMC);
 mcEl.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const t=e.target.closest('.mc-seg [data-mv]');if(!t)return;const all=[...mcEl.querySelectorAll('.mc-seg [data-mv]')];const i=(all.indexOf(t)+(e.key==='ArrowRight'?1:-1)+all.length)%all.length;all[i].click();all[i].focus()}});
