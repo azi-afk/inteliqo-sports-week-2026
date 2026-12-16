@@ -263,3 +263,4 @@ body.mc-open #mc .mc-in{transform:none}
 .mc-gr.on b{color:#ff4d6d}
 @media (max-width:600px){.mc-gr{grid-template-columns:1fr;gap:4px}}
 .mc-g span.tg{border-color:#f2c230}.mc-g span i{font-style:normal;margin-left:7px;padding:1px 6px;border-radius:99px;background:#f2c230;color:#1d0430;font:800 10px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.05em}
+.mc-won{display:block;margin-top:6px;font-style:normal;font-weight:700;color:#f2c230;font-size:15px}.mc-gr.dn b{color:#9d8fbf}

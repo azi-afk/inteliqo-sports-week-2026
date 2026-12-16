@@ -739,6 +739,7 @@ body.mc-open #mc .mc-in{transform:none}
 .mc-gr.on b{color:#ff4d6d}
 @media (max-width:600px){.mc-gr{grid-template-columns:1fr;gap:4px}}
 .mc-g span.tg{border-color:#f2c230}.mc-g span i{font-style:normal;margin-left:7px;padding:1px 6px;border-radius:99px;background:#f2c230;color:#1d0430;font:800 10px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.05em}
+.mc-won{display:block;margin-top:6px;font-style:normal;font-weight:700;color:#f2c230;font-size:15px}.mc-gr.dn b{color:#9d8fbf}
 
 /* ---------- zone title card (under the tabs; transform + opacity only, so it stays smooth on phones) ---------- */
 #zb{position:fixed;left:50%;top:128px;z-index:14;pointer-events:none;transform:translateX(-50%);visibility:hidden}
@@ -1428,6 +1429,9 @@ const e3=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt
 const chip=h=>h?`<span class="hc" style="background:${HSC[h][0]};color:${HSC[h][1]}">${h}</span>`:'';
 const PKT=(d,h,m)=>Date.UTC(2026,11,d,h-5,m||0);
 const ptm=x=>{const m=String(x||'').trim().match(/^(\d{1,2})(?::(\d{2}))?(?::\d{2})?\s*([AaPp])/);if(!m)return null;let h=+m[1]%12;if(/[Pp]/.test(m[3]))h+=12;return [h,+(m[2]||0)]};
+const NK=s=>String(s).toLowerCase().replace(/[^a-z]/g,'');
+const RES=x=>((MC.d||{}).results||[]).slice().reverse().find(r=>NK(r.comp)===NK(x.ev)&&(!r.round||/final/i.test(r.round)));
+const WIN=r=>{const A=parseFloat(r.sa),B=parseFloat(r.sb),f=!(B>A),w=f?r.a:r.b,l=f?r.b:r.a,wn=(r.note.match(/Winner:?\s*([^.,]+)/i)||[])[1],ln=(r.note.match(/Runner-up:?\s*([^.,]+)/i)||[])[1];return `🏆 ${wn?wn.trim()+' (House '+w+')':'House '+w} won`+(ln?` · Runner-up: ${ln.trim()} (House ${l})`:'')};
 const SD=x=>x.night&&!x.a23?x.d-1:x.d;
 const TK=ms=>{const t=new Date(ms+5*36e5);return t.getUTCHours()<6?t.getUTCDate()-1:t.getUTCDate()};
 const fD=ms=>new Date(ms).toLocaleDateString('en-GB',{timeZone:'Asia/Karachi',weekday:'short',day:'numeric',month:'short'});
@@ -1453,11 +1457,11 @@ function mcRender(){document.querySelectorAll('#mc [data-mv]').forEach(b=>{const
  if(MC.view==='live'){
   if(D.live){const L=D.live;h+=`<div class="mc-card mc-score"><div class="mc-tag ${L.st==='live'?'on':''}"><i></i>${L.st==='live'?'Live now':'Paused'}</div><div class="mc-comp">${e3(L.comp)}${L.round?' · '+e3(L.round):''}</div>
    <div class="mc-sb"><div>${chip(L.a)}</div><b>${e3(L.sa)}</b><span>–</span><b>${e3(L.sb)}</b><div>${chip(L.b)}</div></div><div class="mc-meta">${[L.label,L.ko?'Kick-off '+L.ko:'',L.note].filter(Boolean).map(e3).join(' · ')}</div></div>`}
-  const games=D.sched.filter(x=>x.comp);const on=games.filter(x=>x.A<=now&&now<x.B);const nx=games.find(x=>x.A>now);
+  const games=D.sched.filter(x=>x.comp);const on=games.filter(x=>x.A<=now&&now<x.B&&!RES(x));const nx=games.find(x=>x.A>now);
   if(!D.live)h+=`<div class="mc-card mc-quiet"><b>No match is live right now</b><span>When a match starts, the score shows here and updates every 30 seconds.</span></div>`;
   on.forEach(x=>{h+=`<div class="mc-card mc-row now"><div class="mc-when"><b>On now</b><small>${x.timed?e3(x.st)+(x.en?' – '+e3(x.en):''):'All day'}</small></div><div class="mc-what"><b>${e3(x.ev)}</b><small>${e3(x.v)}</small></div></div>`});
   const tk=TK(now),tw=(x,k)=>SD(x)===k&&x.B>now,g1=games.filter(x=>tw(x,tk)),g2=games.filter(x=>SD(x)===tk+1);
-  const grp=(lab,k,L,first)=>`<div class="mc-card mc-next"><div class="mc-lb">${lab}${L.some(x=>x.night)?' night':''} · ${fD(PKT(k,12))}${first&&L[0].A>now?' · starts in '+rel(L[0].A-now):''}</div>${L.map(x=>`<div class="mc-gr${x.A<=now?' on':''}"><b>${x.timed?e3(x.st)+(x.en?' – '+e3(x.en):''):'All day'}</b><span><strong>${e3(x.ev)}</strong><small>${e3(x.v)}</small></span></div>`).join('')}</div>`;
+  const grp=(lab,k,L,first)=>`<div class="mc-card mc-next"><div class="mc-lb">${lab}${L.some(x=>x.night)?' night':''} · ${fD(PKT(k,12))}${first&&L[0].A>now?' · starts in '+rel(L[0].A-now):''}</div>${L.map(x=>`<div class="mc-gr${RES(x)?' dn':x.A<=now?' on':''}"><b>${x.timed?e3(x.st)+(x.en?' – '+e3(x.en):''):'All day'}</b><span><strong>${e3(x.ev)}</strong><small>${e3(x.v)}</small>${RES(x)?`<em class="mc-won">${e3(WIN(RES(x)))}</em>`:''}</span></div>`).join('')}</div>`;
   if(g1.length)h+=grp(g1.some(x=>x.night)?'Tonight'.replace(' night',''):'Today',tk,g1,1).replace('Tonight night','Tonight');
   if(g2.length)h+=grp('Tomorrow',tk+1,g2,!g1.length);
   if(!g1.length&&!g2.length&&nx)h+=`<div class="mc-card mc-next"><div class="mc-lb">Next up · in ${rel(nx.A-now)}</div><h3>${e3(nx.ev)}</h3><div class="mc-meta">${fD(nx.A)}, ${nx.timed?e3(nx.st)+(nx.en?' – '+e3(nx.en):''):'All day'} · ${e3(nx.v)}</div></div>`;
@@ -1465,8 +1469,8 @@ function mcRender(){document.querySelectorAll('#mc [data-mv]').forEach(b=>{const
   const rec=D.results.slice(-3).reverse();if(rec.length)h+=`<div class="mc-lb" style="margin:22px 0 10px">Latest results</div>`+rec.map(resRow).join('')}
  else if(MC.view==='sched'){h+=`<div class="mc-card mc-quiet"><b>How night games work</b><span>Night games start at 11:59 PM, during the night shift, and carry on after midnight. A game at 2 or 3 AM is listed under the same night as the game before it.</span></div>`;let day=null;const nxt=D.sched.find(x=>x.comp&&x.A>now);
   const tk=TK(now);D.sched.forEach(x=>{const k=SD(x);if(k!==day){day=k;h+=`<div class="mc-day${k===tk?' today':''}">${fD(PKT(k,12))}${k===tk?' · Today':k===tk+1?' · Tomorrow':''}</div>`}
-   const done=x.B<=now,live=x.A<=now&&now<x.B&&x.comp,game=!!x.comp;
-   h+=`<div class="mc-row${game?'':' bu'}${done?' done':''}${live?' now':''}"><div class="mc-when"><b>${x.timed?e3(x.st):game?'All day':''}</b><small>${x.en?'to '+e3(x.en):''}</small></div><div class="mc-what"><b>${e3(x.ev)}</b><small>${e3(x.v)}</small></div><div class="mc-st">${live?'<em class="on">On now</em>':x===nxt?'<em>Next</em>':done&&game?'<em class="d">Done</em>':''}</div></div>`})}
+   const R=game0=>0,rs=RES(x),done=x.B<=now||!!rs,live=x.A<=now&&now<x.B&&x.comp&&!rs,game=!!x.comp;
+   h+=`<div class="mc-row${game?'':' bu'}${done?' done':''}${live?' now':''}"><div class="mc-when"><b>${x.timed?e3(x.st):game?'All day':''}</b><small>${x.en?'to '+e3(x.en):''}</small></div><div class="mc-what"><b>${e3(x.ev)}</b><small>${e3(x.v)}</small>${rs?`<em class="mc-won">${e3(WIN(rs))}</em>`:''}</div><div class="mc-st">${live?'<em class="on">On now</em>':x===nxt?'<em>Next</em>':done&&game?'<em class="d">Done</em>':''}</div></div>`})}
  else if(MC.view==='res'){h+=D.results.length?D.results.slice().reverse().map(resRow).join(''):`<div class="mc-empty">No results yet. Scores appear here as soon as each match ends.</div>`}
  else{h+=`<div class="mc-houses">${HSN.map(x=>`<button data-h="${x}" class="${x===MC.h?'on':''}" style="--hc:${HSC[x][0]};--hk:${HSC[x][1]}">${x}</button>`).join('')}</div>`;
   const mine=D.lineups.filter(x=>x.h===MC.h);const by={};mine.forEach(x=>{(by[x.comp]=by[x.comp]||{fin:false,g:{}});(by[x.comp].g[x.g]=by[x.comp].g[x.g]||[]).push(x);if(x.fin)by[x.comp].fin=true});
