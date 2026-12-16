@@ -59,8 +59,8 @@ const pill=$('#nxPill'),pillT=$('#nxT');let D=null;
 const rel=ms=>{const m=Math.max(0,Math.round(ms/60000)),d=Math.floor(m/1440),h=Math.floor(m%1440/60),mm=m%60;return d?`${d}d ${h}h`:h?`${h}h ${mm}m`:`${mm}m`};
 function paintPill(){if(!D){pill.hidden=true;return}const now=Date.now();let t='',live=false;
  if(D.live&&D.live.st==='live'){const L=D.live;live=true;t=`Live · ${L.comp||'Match'} · ${L.a} ${L.sa}–${L.sb} ${L.b}`}
- else{const g=(D.sched||[]).filter(x=>x.comp),on=g.find(x=>x.A<=now&&now<x.B),nx=g.find(x=>x.A>now);
-  if(on)t=`On now · ${on.ev}`;else if(nx)t=`Next · ${nx.ev} · in ${rel(nx.A-now)}`}
+ else{const g=(D.sched||[]).filter(x=>x.comp),rs=x=>typeof RES==='function'?RES(x):null,on=g.find(x=>x.A<=now&&now<x.B&&!rs(x)),nx=g.find(x=>x.A>now),fin=g.filter(x=>rs(x)&&x.A<=now&&now<x.B+6*36e5).pop();
+  if(on)t=`On now · ${on.ev}`;else if(fin&&(!nx||nx.A-now>36e5)){const w=WIN(rs(fin)).split(' · ')[0];t=`${w} ${fin.ev}`}else if(nx)t=`Next · ${nx.ev} · in ${rel(nx.A-now)}`}
  pill.hidden=!t;pill.classList.toggle('live',live);pillT.textContent=t;pill.title=t}
 let wasLive=false;window.__mcData=d=>{D=d;paintPill();const live=!!(d&&d.live&&d.live.st==='live');if(live&&!wasLive)sfx('live');wasLive=live};setInterval(paintPill,60000);
 
