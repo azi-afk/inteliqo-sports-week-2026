@@ -264,3 +264,44 @@ body.mc-open #mc .mc-in{transform:none}
 @media (max-width:600px){.mc-gr{grid-template-columns:1fr;gap:4px}}
 .mc-g span.tg{border-color:#f2c230}.mc-g span i{font-style:normal;margin-left:7px;padding:1px 6px;border-radius:99px;background:#f2c230;color:#1d0430;font:800 10px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.05em}
 .mc-won{display:block;margin-top:6px;font-style:normal;font-weight:700;color:#f2c230;font-size:15px}.mc-gr.dn b{color:#9d8fbf}
+
+/* scorecards */
+.sc-sw{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.sc-sw button{height:44px;border-radius:10px;border:2px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:var(--chalk);font:900 16px/1 var(--display);text-transform:uppercase;letter-spacing:.05em;cursor:pointer}
+.sc-sw button.on{background:#7c3fd1;color:#fff;border-color:#f2c230}
+.mc-lb.sc-h{margin:18px 0 10px}
+.sc-leads{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.sc-leads .mc-card{margin:0}
+.sc-lead .mc-lb{margin-bottom:8px}
+.sc-lr{display:grid;grid-template-columns:18px 10px 1fr auto;gap:8px;align-items:center;padding:7px 0;border-top:1px solid rgba(255,255,255,.06)}
+.sc-lr:first-of-type{border-top:0}
+.sc-rk{font:700 12px/1 var(--mono);color:var(--dust)}
+.sc-lr.one .sc-rk{color:#f2c230}
+.sc-dot{width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 1px rgba(255,255,255,.35);display:inline-block}
+.sc-pn{font-size:14px;color:#fff;line-height:1.2;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.sc-pn small{display:block;font:500 10px/1.3 var(--mono);color:var(--dust);letter-spacing:.08em;text-transform:uppercase}
+.sc-lr b{font:900 20px/1 var(--display);color:#fff;text-align:right;font-variant-numeric:tabular-nums}
+.sc-lr.one b{color:#f2c230}
+.sc-lr b small{display:block;font:500 10px/1.3 var(--mono);color:var(--dust)}
+.sc-key{font:500 11px/1.4 var(--mono);color:var(--dust);margin:8px 2px 0}
+.sc-none{color:var(--dust);font-size:13px;padding:6px 0}
+details.sc-m summary{list-style:none;cursor:pointer}details.sc-m summary::-webkit-details-marker{display:none}
+.sc-tap{display:block;margin-top:10px;font:600 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#9b6be0}
+details.sc-m[open] .sc-tap{display:none}
+.sc-pom,.sc-res{margin-top:10px;font-size:13.5px;color:var(--dust)}.sc-pom b,.sc-res{color:#fff}.sc-res{font-weight:700}
+.sc-cs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sc-cs>div{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sc-cs b{font:900 34px/1 var(--display);font-stretch:66%;color:#fff;font-variant-numeric:tabular-nums}.sc-cs b.w{color:#f2c230}
+.sc-cs small,.sc-ih small{font:500 11px/1 var(--mono);color:var(--dust)}
+.sc-two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.08)}
+.sc-sh{margin-bottom:8px}
+.sc-ev{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid rgba(255,255,255,.06);font-size:14px;color:#fff}
+.sc-ev em{font-style:normal;color:var(--dust);font-size:13px;white-space:nowrap}
+.sc-ih{display:flex;align-items:center;gap:10px;margin-bottom:8px}.sc-ih b{font:900 24px/1 var(--display);color:#fff}
+.sc-t{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:10px;font-variant-numeric:tabular-nums}
+.sc-t th{font:600 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dust);text-align:right;padding:6px 4px;border-bottom:1px solid rgba(255,255,255,.1)}
+.sc-t th:first-child,.sc-t td:first-child{text-align:left}
+.sc-t td{padding:6px 4px;text-align:right;color:#fff;border-bottom:1px solid rgba(255,255,255,.05)}
+.sc-t td small{display:block;color:var(--dust);font-size:11px}
+.sc-t tr.x td{color:var(--dust)}
+@media(max-width:640px){.sc-two{grid-template-columns:1fr}.sc-cs b{font-size:28px}.sc-leads{grid-template-columns:1fr}.mc-seg button{font-size:8.5px;letter-spacing:.02em}}
+.sc-vs{display:flex;align-items:center;justify-content:center;gap:16px;margin:14px 0 4px}.sc-vs span{font:900 26px/1 var(--display);color:#f2c230;text-transform:uppercase}
