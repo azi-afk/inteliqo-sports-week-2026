@@ -304,3 +304,4 @@ details.sc-m[open] .sc-tap{display:none}
 .sc-t td small{display:block;color:var(--dust);font-size:11px}
 .sc-t tr.x td{color:var(--dust)}
 @media(max-width:640px){.sc-two{grid-template-columns:1fr}.sc-cs b{font-size:28px}.sc-leads{grid-template-columns:1fr}.mc-seg button{font-size:8.5px;letter-spacing:.02em}}
+.sc-vs{display:flex;align-items:center;justify-content:center;gap:16px;margin:14px 0 4px}.sc-vs span{font:900 26px/1 var(--display);color:#f2c230;text-transform:uppercase}

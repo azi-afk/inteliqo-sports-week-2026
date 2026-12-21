@@ -71,7 +71,9 @@ function agg(rows,keyf){const A={};rows.filter(r=>!EXT(r.n)).forEach(r=>{const k
 const pchip=h=>`<i class="sc-dot" style="background:${HSC[h][0]}"></i>`;
 const top=(L,f,lab,fmt,sub)=>{const R=L.filter(x=>f(x)>0).sort((a,b)=>f(b)-f(a)||(sub?sub(a)-sub(b):0)).slice(0,5);return `<div class="mc-card sc-lead"><div class="mc-lb">${lab}</div>${R.length?R.map((x,i)=>`<div class="sc-lr${i?'':' one'}"><span class="sc-rk">${i+1}</span>${pchip(x.h)}<span class="sc-pn">${e3(x.n)}<small>${x.h}</small></span><b>${fmt(x)}</b></div>`).join(''):'<div class="sc-none">Nothing yet</div>'}</div>`};
 function scView(D){const sp=MC.sp;let h=`<div class="sc-sw">${['Football','Cricket'].map(k=>`<button data-sp="${k}" class="${k===sp?'on':''}">${k}</button>`).join('')}</div>`;
- const rows=sp==='Football'?D.fb:D.ck;if(!rows.length)return h+`<div class="mc-empty">No ${sp.toLowerCase()} scorecards yet. Match scores and player stats show here as soon as they are entered.</div>`;
+ const rows=sp==='Football'?D.fb:D.ck;
+ const fx=D.sched.find(x=>new RegExp(sp+' final','i').test(x.ev)),fm=fx&&fx.ev.match(/(\w+)\s+(?:vs?\.?|v)\s+(\w+)/i),fa=fm&&hn(fm[1]),fb2=fm&&hn(fm[2]);
+ if(fa&&fb2&&!rows.some(r=>/final/i.test(r.rd)))h+=`<div class="mc-card mc-next sc-fin"><div class="mc-lb">The ${sp} final${fx.B>Date.now()?' · '+fD(fx.A)+', '+e3(fx.st):''}</div><div class="sc-vs">${chip(fa)}<span>vs</span>${chip(fb2)}</div><div class="mc-meta">${sp==='Football'?'Winner takes the Football title and the House Cup points.':'8 overs a side. Winner takes the Cricket title and the House Cup points.'}</div></div>`;if(!rows.length)return h+`<div class="mc-empty">No ${sp.toLowerCase()} scorecards yet. Match scores and player stats show here as soon as they are entered.</div>`;
  const M=scMatches(rows);
  if(sp==='Football'){
   const P=agg(rows,(o,r)=>{o.g=(o.g||0)+r.g;o.a=(o.a||0)+r.a;o.sv=(o.sv||0)+r.sv;o.yc=(o.yc||0)+r.yc;o.rc=(o.rc||0)+r.rc;o.pom=(o.pom||0)+(r.pom?1:0)});
