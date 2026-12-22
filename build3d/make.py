@@ -60,8 +60,8 @@ boards=f'''<div id="boards">
  <div class="acts"><button class="pill" data-open="stages">Read the full plan</button></div></div>
 <div id="b-cal"><div class="lb">Stage 04 · December 2026</div><h2>Mark the dates</h2><div class="days">{daysh}</div><p style="font-size:14px">🌙 Night games start at 11:59 PM on your night shift and run past midnight. Games at 2 or 3 AM are part of the same night shift.</p><div class="acts"><button class="pill" data-open="calendar">Open the calendar</button></div></div>
 <div id="b-ven"><div class="lb">Stage 05 · Venues</div><h2>Where to show up</h2><div class="ven">
- <div><span>Outdoor · weekends</span><b>Common Grounds Lahore</b><small>Football, Cricket, Men's Badminton final, Tug of War, Finale & closing ceremony</small></div>
- <div><span>Wed 23 Dec · report by 12:30 PM</span><b>WareHouse Arena</b><small>Women's & Men's Badminton. DHA Rahbar, opposite Valencia Gate 9</small></div>
+ <div><span>Outdoor · weekends</span><b>Common Grounds Lahore</b><small>Football, Cricket, Tug of War, Finale & closing ceremony</small></div>
+ <div><span>Wed 23 Dec · report by 12:30 PM</span><b>WareHouse Arena</b><small>Women's & Men's Badminton, league and finals. DHA Rahbar, opposite Valencia Gate 9</small></div>
  <div><span>Inteliqo office · night shift</span><b>Gaming Area</b><small>Table Tennis, Chess, Human-size Snakes & Ladders, Carrom, Escalation Desk</small></div></div>
  <div class="acts"><a class="pill" href="https://www.google.com/maps/search/?api=1&amp;query=Common+Grounds+Lahore+Defence+Road" target="_blank" rel="noopener">Common Grounds in Maps ↗</a><a class="pill" href="https://maps.app.goo.gl/nvVvxobFvevkV1CJA" target="_blank" rel="noopener">WareHouse Arena in Maps ↗</a><button class="pill ghost" data-open="venues">All venue details</button></div></div>
 <div id="b-comp"><div class="lb">Stage 06 · Inter-House</div><h2>Nine ways to win</h2><p>League sports work the same way: every House meets the other three once, then the top two meet in the final. Keep running to see each one.</p><div class="sports">{sports}</div><div class="acts"><button class="pill" data-open="events">Formats & line-ups</button></div></div>
