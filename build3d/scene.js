@@ -585,7 +585,8 @@ window.__jump=i=>{if(started&&Math.abs(i-sNow())>.3)sfx('step');tgt=i;stepLock=p
 const hud={s:$('#hS'),n:$('#hN'),k:$('#hK'),p:$('#hP'),t:$('#hT'),bar:$('#prog')};
 const sp=$('#sport');
 function showSport(key,side){if(!key){sp.classList.remove('on');sp.dataset.k='';return}sp.classList.toggle('r',side<0);if(sp.dataset.k===key){sp.classList.add('on');return}sp.dataset.k=key;const d=SP[key];
- const when=SC.filter(r=>r[2]===key).map(r=>[DOW(r[0])+' '+r[0]+' Dec',r[1]+' · '+r[3]]);
+ const live=(window.__sched||[]).filter(r=>({football:/football/i,cricket:/cricket/i,badminton:/badminton/i,tt:/table tennis/i,chess:/chess/i,carrom:/carrom/i,snakes:/snakes/i,tug:/tug of war/i,desk:/escalation/i}[key]||/$^/).test(r[2])).map(r=>[r[0],r[1],key,r[4]?r[3]+'–'+r[4]:r[3]]);
+ const when=(live.length?live:SC.filter(r=>r[2]===key)).map(r=>[DOW(r[0])+' '+r[0]+' Dec',r[1]+' · '+r[3]]);
  sp.innerHTML=`<div class="sp-k">${key==='desk'||key==='cup'?'Stage '+(key==='desk'?'07':'08'):'Competition'} · ${WHERE[key]}</div><h3>${d.n}</h3><div class="sp-tag">${d.tag}</div><p>${d.f}</p><dl>${when.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}${d.x.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl><button class="pill" data-open="${d.open}">${key==='cup'?'How the Cup is decided':key==='desk'?'See the three segments':'Formats & rules'}</button>`;
  sp.classList.remove('on');void sp.offsetWidth;sp.classList.add('on')}
 

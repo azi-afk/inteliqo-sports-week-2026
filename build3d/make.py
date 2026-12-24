@@ -170,5 +170,9 @@ head=f'''<!DOCTYPE html>
 </style>
 </head>
 '''
-open(B+'build3d/index.html','w').write(head+body)
+page=head+body
+stx='<script>'+open(B+'build3d/sheettext.js').read()+'</script>'
+i=page.rfind('</body>')
+page=page[:i]+stx+page[i:] if i>=0 else page+stx
+open(B+'build3d/index.html','w').write(page)
 print('ok',len(head+body))

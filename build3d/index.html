@@ -1502,6 +1502,7 @@ const rel=ms=>{const m=Math.max(0,Math.round(ms/60000)),d=Math.floor(m/1440),h=M
 async function sheetTab(name,first,rg){const r=await fetch('https://docs.google.com/spreadsheets/d/1E0m5k_f8dr9jpLUuSkcu6VGFYvVk5hTbJzj24YTpQ14/gviz/tq?tqx=out:csv&headers=1&sheet='+encodeURIComponent(name)+(rg?'&range='+rg:'')+'&t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);
  const T=csv2(await r.text());const hd=(T[0]||[]).map(x=>String(x).trim().toLowerCase());if(!hd[0]||!hd[0].startsWith(first))return [];return T.slice(1).filter(x=>x.some(v=>String(v).trim()!==''))}
 async function mcPull(){try{const [sc,lu,re,lv,fm,fe,cm,cc,tm,tp]=await Promise.all([sheetTab('Schedule','date','A4:G200').then(normSched),sheetTab('Line-ups','house'),sheetTab('Results','competition'),sheetTab('Live','status'),sheetTab('Football Matches','match','A3:H10').catch(()=>[]),sheetTab('Football Matches','match','K3:O200').catch(()=>[]),sheetTab('Cricket Matches','match','A3:L10').catch(()=>[]),sheetTab('Cricket Card','match','A1:N800').catch(()=>[]),sheetTab('Table Tennis Matches','match','A3:G10').catch(()=>[]),sheetTab('Table Tennis Matches','house','J3:L7').catch(()=>[])]);
+ window.__sched=sc;window.__dates&&window.__dates(sc);
  const sched=sc.map(r=>{const d=parseInt(r[0]);if(!(d>=1&&d<=31))return null;const a=ptm(r[3]),b=ptm(r[4]);const A=a?PKT(d,a[0],a[1]):PKT(d,0,0);let B=a?(b?PKT(d,b[0],b[1]):A+3*36e5):PKT(d+1,0,0);if(B<=A)B+=864e5;
   const ev0=String(r[1]||'').trim().replace(/,?\s*\w{3} \d{1,2} night shift$/i,'');const night=a&&(a[0]<6||a[0]>=23);
   return {d,night,a23:!!(a&&a[0]>=23),ev:ev0,comp:String(r[2]||'').trim(),st:String(r[3]||'').trim(),en:String(r[4]||'').trim(),v:String(r[5]||'').trim(),type:String(r[6]||'').trim(),A,B,timed:!!a}}).filter(Boolean).sort((x,y)=>x.A-y.A);
@@ -2323,7 +2324,8 @@ window.__jump=i=>{if(started&&Math.abs(i-sNow())>.3)sfx('step');tgt=i;stepLock=p
 const hud={s:$('#hS'),n:$('#hN'),k:$('#hK'),p:$('#hP'),t:$('#hT'),bar:$('#prog')};
 const sp=$('#sport');
 function showSport(key,side){if(!key){sp.classList.remove('on');sp.dataset.k='';return}sp.classList.toggle('r',side<0);if(sp.dataset.k===key){sp.classList.add('on');return}sp.dataset.k=key;const d=SP[key];
- const when=SC.filter(r=>r[2]===key).map(r=>[DOW(r[0])+' '+r[0]+' Dec',r[1]+' · '+r[3]]);
+ const live=(window.__sched||[]).filter(r=>({football:/football/i,cricket:/cricket/i,badminton:/badminton/i,tt:/table tennis/i,chess:/chess/i,carrom:/carrom/i,snakes:/snakes/i,tug:/tug of war/i,desk:/escalation/i}[key]||/$^/).test(r[2])).map(r=>[r[0],r[1],key,r[4]?r[3]+'–'+r[4]:r[3]]);
+ const when=(live.length?live:SC.filter(r=>r[2]===key)).map(r=>[DOW(r[0])+' '+r[0]+' Dec',r[1]+' · '+r[3]]);
  sp.innerHTML=`<div class="sp-k">${key==='desk'||key==='cup'?'Stage '+(key==='desk'?'07':'08'):'Competition'} · ${WHERE[key]}</div><h3>${d.n}</h3><div class="sp-tag">${d.tag}</div><p>${d.f}</p><dl>${when.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}${d.x.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl><button class="pill" data-open="${d.open}">${key==='cup'?'How the Cup is decided':key==='desk'?'See the three segments':'Formats & rules'}</button>`;
  sp.classList.remove('on');void sp.offsetWidth;sp.classList.add('on')}
 
@@ -2449,4 +2451,37 @@ let snapT=0;addEventListener('scroll',()=>{clearTimeout(snapT);snapT=setTimeout(
 ready();
 
 </script>
-</body></html>
+<script>/* ---------- text and dates from the sheet ----------
+   Tab "Website Text": Section | Text on the site now | Change it to.
+   A filled third column replaces that text everywhere it appears; blank leaves it alone. */
+(()=>{
+const norm=s=>String(s||'').replace(/\s+/g,' ').trim();
+let map=new Map();const done=new Set();
+function fix(n){const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName))return;
+ if(n.__o===undefined||n.nodeValue!==n.__set){n.__o=n.nodeValue}
+ const k=norm(n.__o),v=k&&map.get(k);
+ const out=v?n.__o.match(/^\s*/)[0]+v+n.__o.match(/\s*$/)[0]:n.__o;
+ n.__set=out;if(n.nodeValue!==out)n.nodeValue=out}
+function walk(root){if(root.nodeType===3)return fix(root);if(root.nodeType!==1)return;const w=document.createTreeWalker(root,4);let n;while((n=w.nextNode()))fix(n)}
+new MutationObserver(ms=>{if(map.size||done.size)ms.forEach(m=>m.addedNodes.forEach(walk))}).observe(document.body,{childList:true,subtree:true});
+function csv(t){const R=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){r.push(f);f=''}else if(c=='\n'){r.push(f);R.push(r);r=[];f=''}else if(c!='\r')f+=c}if(f!==''||r.length){r.push(f);R.push(r)}return R}
+async function pull(){try{const r=await fetch('https://docs.google.com/spreadsheets/d/1E0m5k_f8dr9jpLUuSkcu6VGFYvVk5hTbJzj24YTpQ14/gviz/tq?tqx=out:csv&headers=1&sheet=Website%20Text&t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
+ const T=csv(await r.text());if(norm((T[0]||[])[1]).toLowerCase()!=='text on the site now')return;
+ const next=new Map();T.slice(1).forEach(x=>{const a=norm(x[1]),b=norm(x[2]);if(a&&b&&a!==b)next.set(a,b)});
+ map=next;if(map.size)done.add(1);if(done.size)walk(document.body)}catch(e){}}
+pull();setInterval(pull,60000);
+
+/* "Mark the dates" board, rebuilt from the Schedule tab */
+let last='';
+window.__dates=sc=>{const el=document.querySelector('#b-cal .days');if(!el)return;
+ const days=new Map();sc.forEach(r=>{const [d,ev,comp,st,en,venue,type]=r;if(!comp&&type!=='Finale')return;
+  const m=ev.match(/(\d{1,2}) night shift$/i);const day=m?+m[1]:+d;
+  const o=days.get(day)||{n:[],v:[],st:'',en:''};days.set(day,o);
+  const name=comp||ev.replace(/,.*$/,'');if(!o.n.includes(name))o.n.push(name);
+  if(venue&&!o.v.includes(venue))o.v.push(venue);if(!o.st)o.st=st;if(en)o.en=en});
+ if(!days.size)return;
+ const h=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const out=[...days].sort((a,b)=>a[0]-b[0]).map(([d,o])=>`<div><b>${d}<small>${new Date(Date.UTC(2026,11,d)).toLocaleDateString('en-GB',{weekday:'short',timeZone:'UTC'})}</small></b><span>${h(o.n.join(' · '))}</span><em>${h([o.st?(o.en?o.st+'–'+o.en:'from '+o.st):'',o.v.join(' / ')].filter(Boolean).join(' · '))}</em></div>`).join('');
+ if(out!==last){last=out;el.innerHTML=out}};
+})();
+</script></body></html>
