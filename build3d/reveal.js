@@ -14,7 +14,10 @@ css.textContent=`body.rv-hide #stand,body.rv-hide #stdLead,body.rv-hide #stdNote
 .rvD{width:14px;height:14px;border-radius:50%;border:1px solid #fff;display:inline-block}
 #rvX,#rvAgain{border:0;border-radius:999px;padding:12px 20px;font:inherit;font-weight:700;cursor:pointer;background:#f2c230;color:#2a1a00}
 #rvAgain{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:84px;z-index:2147482000}body.rv-show #rvAgain{display:block}`;
+css.textContent+=`#rvCover{display:none;position:fixed;inset:0;z-index:2147482500;background:radial-gradient(circle at 50% 35%,#3a1270,#0e021a 72%);color:#fff;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;font-family:inherit}body.rv-hide #rvCover{display:flex}
+#rvCover b{font-size:clamp(38px,11vw,72px);line-height:1.05;text-transform:uppercase;color:#f2c230;margin:18px 0}#rvCover span{font-size:18px;opacity:.9}#rvCover i{font-style:normal;font-size:64px}`;
 document.head.appendChild(css);
+const cover=document.createElement('div');cover.id='rvCover';cover.innerHTML='<span>Inteliqo Sports Week 2026</span><i>🎆</i><b>Wait for a surprise!</b><span>The winners will be revealed soon.</span>';document.body.appendChild(cover);
 const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const WAIT='🎆 <b>Wait for a surprise!</b><br>The winners will be revealed soon.';
 window.__rvWait=WAIT;window.__rvHide=true;document.body.classList.add('rv-hide');
