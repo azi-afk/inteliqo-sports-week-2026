@@ -2483,7 +2483,11 @@ function fireworks(cv){const x=cv.getContext('2d');let P=[],n=0;const col=['#f2c
   if(n++%32===0){const cx=cv.width*(.12+Math.random()*.76),cy=cv.height*(.08+Math.random()*.45),c=col[Math.random()*col.length|0];for(let i=0;i<70;i++){const a=i/70*6.283,s=1+Math.random()*4;P.push({x:cx,y:cy,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:60,c})}}
   P=P.filter(p=>p.l-->0);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.045;p.vx*=.98;x.fillStyle=p.c;x.globalAlpha=p.l/60;x.fillRect(p.x,p.y,3,3)});x.globalAlpha=1;
   raf=requestAnimationFrame(f)})()}
-function close(){cancelAnimationFrame(raf);const b=document.getElementById('rvBox');if(b)b.remove()}
+function close(){const b=document.getElementById('rvBox');if(b){cancelAnimationFrame(raf);b.remove()}}
+let cup='';
+function champ(h){if(cup===h)return;cup=h;cancelAnimationFrame(raf);
+ cover.innerHTML='<canvas style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas><span style="position:relative">Inteliqo Sports Week 2026</span><i style="position:relative">🏆</i><b style="position:relative">'+h+' House</b><span style="position:relative;font-size:24px">are the House Cup winners!</span>';
+ fireworks(cover.querySelector('canvas'))}
 async function show(){try{const [S,R]=await Promise.all([tab('Standings'),tab('Results')]);
  const tot=S.slice(1).filter(r=>HC[r[0]]).map(r=>({h:r[0],p:parseFloat(r[1])||0})).sort((a,b)=>b.p-a.p);if(!tot.length)return;
  const rows=R.slice(1).filter(r=>r[0]&&HC[r[2]]&&HC[r[4]]).map(r=>{const f=!(parseFloat(r[5])>parseFloat(r[3])),w=f?r[2]:r[4],l=f?r[4]:r[2],note=r[6]||'';
@@ -2495,7 +2499,8 @@ async function show(){try{const [S,R]=await Promise.all([tab('Standings'),tab('R
 const again=document.createElement('button');again.id='rvAgain';again.textContent='🎆 See the winners';again.onclick=show;document.body.appendChild(again);
 let shown=false;
 async function poll(){try{const T=await tab('Reveal');if(String((T[0]||[])[0]).trim()!=='Status')return;
- const on=/^reveal$/i.test(String((T[1]||[])[0]||'').trim());window.__rvHide=!on;document.body.classList.toggle('rv-hide',!on);document.body.classList.toggle('rv-show',on);
+ const v=String((T[1]||[])[0]||'').trim(),on=/^reveal$/i.test(v),win=Object.keys(HC).find(h=>h.toLowerCase()===v.toLowerCase());
+ if(win)champ(win);window.__rvHide=!on;document.body.classList.toggle('rv-hide',!on);document.body.classList.toggle('rv-show',on);
  if(on&&!shown){shown=true;setTimeout(show,1500)}if(!on){shown=false;close()}}catch(e){}}
 poll();setInterval(poll,10000);
 })();
