@@ -1,0 +1,46 @@
+/* ---------- surprise mode: tab "Reveal", cell A2 = Hidden or Reveal ---------- */
+(()=>{
+const ID='1E0m5k_f8dr9jpLUuSkcu6VGFYvVk5hTbJzj24YTpQ14';
+const HC={White:'#f7f5f0',Black:'#141414',Purple:'#7c3fd1',Gold:'#f2c230'};
+const css=document.createElement('style');
+css.textContent=`body.rv-hide #stand,body.rv-hide #stdLead,body.rv-hide #stdNote,body.rv-hide .mc-won,body.rv-hide .mc-res,body.rv-hide .sc-lt,body.rv-hide .sc-m,body.rv-hide .sc-leads,body.rv-hide .tt-c{display:none!important}
+#rvWait{display:none;margin:14px 0;padding:22px;border-radius:16px;background:#1d0430;color:#fff;text-align:center;font-size:18px;line-height:1.5}body.rv-hide #rvWait{display:block}
+#rvBox{position:fixed;inset:0;z-index:2147483000;background:rgba(14,2,26,.96);color:#fff;overflow:auto;-webkit-overflow-scrolling:touch;font-family:inherit}
+#rvBox canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#rvIn{position:relative;max-width:520px;margin:0 auto;padding:28px 18px 60px;text-align:center}
+#rvIn h2{margin:6px 0 16px;font-size:30px;color:#fff}
+.rvR{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.09);border-radius:12px;padding:10px 12px;margin:8px 0;text-align:left}
+.rvR b{flex:1}.rvR small{display:block;font-weight:400;opacity:.85;margin-top:2px}
+.rvD{width:14px;height:14px;border-radius:50%;border:1px solid #fff;display:inline-block}
+#rvX,#rvAgain{border:0;border-radius:999px;padding:12px 20px;font:inherit;font-weight:700;cursor:pointer;background:#f2c230;color:#2a1a00}
+#rvAgain{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:84px;z-index:2147482000}body.rv-show #rvAgain{display:block}`;
+document.head.appendChild(css);
+const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const WAIT='🎆 <b>Wait for a surprise!</b><br>The winners will be revealed soon.';
+window.__rvWait=WAIT;window.__rvHide=true;document.body.classList.add('rv-hide');
+const st=document.getElementById('stand');if(st){const w=document.createElement('div');w.id='rvWait';w.innerHTML=WAIT;st.parentNode.insertBefore(w,st)}
+async function tab(n){const r=await fetch('https://docs.google.com/spreadsheets/d/'+ID+'/gviz/tq?tqx=out:csv&headers=1&sheet='+n+'&t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;return csv2(await r.text())}
+let raf=0;
+function fireworks(cv){const x=cv.getContext('2d');let P=[],n=0;const col=['#f2c230','#ff5c8a','#4fd1ff','#8dff7a','#c59bff','#ffffff'];
+ const size=()=>{cv.width=innerWidth;cv.height=innerHeight};size();
+ (function f(){if(!cv.isConnected)return;if(cv.width!==innerWidth)size();
+  x.globalCompositeOperation='destination-out';x.fillStyle='rgba(0,0,0,.22)';x.fillRect(0,0,cv.width,cv.height);x.globalCompositeOperation='lighter';
+  if(n++%32===0){const cx=cv.width*(.12+Math.random()*.76),cy=cv.height*(.08+Math.random()*.45),c=col[Math.random()*col.length|0];for(let i=0;i<70;i++){const a=i/70*6.283,s=1+Math.random()*4;P.push({x:cx,y:cy,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:60,c})}}
+  P=P.filter(p=>p.l-->0);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.045;p.vx*=.98;x.fillStyle=p.c;x.globalAlpha=p.l/60;x.fillRect(p.x,p.y,3,3)});x.globalAlpha=1;
+  raf=requestAnimationFrame(f)})()}
+function close(){cancelAnimationFrame(raf);const b=document.getElementById('rvBox');if(b)b.remove()}
+async function show(){try{const [S,R]=await Promise.all([tab('Standings'),tab('Results')]);
+ const tot=S.slice(1).filter(r=>HC[r[0]]).map(r=>({h:r[0],p:parseFloat(r[1])||0})).sort((a,b)=>b.p-a.p);if(!tot.length)return;
+ const rows=R.slice(1).filter(r=>r[0]&&HC[r[2]]&&HC[r[4]]).map(r=>{const f=!(parseFloat(r[5])>parseFloat(r[3])),w=f?r[2]:r[4],l=f?r[4]:r[2],note=r[6]||'';
+  const name=(re,h)=>{const m=note.match(re),v=m&&m[1].trim();return v&&v!==h?v+' ('+h+')':h+' House'};
+  return `<div class="rvR"><i class="rvD" style="background:${HC[w]}"></i><b>${E(r[0])}<small>🥇 ${E(name(/Winner:\s*([^.]+)/i,w))}</small><small>🥈 ${E(name(/Runner-up:\s*([^.]+)/i,l))}</small></b></div>`}).join('');
+ close();const b=document.createElement('div');b.id='rvBox';
+ b.innerHTML=`<canvas></canvas><div id="rvIn"><div>Inteliqo Sports Week 2026</div><h2>🏆 ${E(tot[0].h)} House leads!</h2>${tot.map((t,i)=>`<div class="rvR"><span>${i+1}</span><i class="rvD" style="background:${HC[t.h]}"></i><b>${t.h} House</b><strong>${t.p}</strong></div>`).join('')}<h2>The winners</h2>${rows}<p><button id="rvX">Close</button></p></div>`;
+ document.body.appendChild(b);b.querySelector('#rvX').onclick=close;fireworks(b.querySelector('canvas'))}catch(e){}}
+const again=document.createElement('button');again.id='rvAgain';again.textContent='🎆 See the winners';again.onclick=show;document.body.appendChild(again);
+let shown=false;
+async function poll(){try{const T=await tab('Reveal');if(String((T[0]||[])[0]).trim()!=='Status')return;
+ const on=/^reveal$/i.test(String((T[1]||[])[0]||'').trim());window.__rvHide=!on;document.body.classList.toggle('rv-hide',!on);document.body.classList.toggle('rv-show',on);
+ if(on&&!shown){shown=true;setTimeout(show,1500)}if(!on){shown=false;close()}}catch(e){}}
+poll();setInterval(poll,10000);
+})();

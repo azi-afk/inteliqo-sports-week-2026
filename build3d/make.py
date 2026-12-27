@@ -170,5 +170,6 @@ head=f'''<!DOCTYPE html>
 </style>
 </head>
 '''
+body=body.replace('</body>','<script>'+open(B+'build3d/reveal.js').read()+'</script></body>')
 open(B+'build3d/index.html','w').write(head+body)
 print('ok',len(head+body))
