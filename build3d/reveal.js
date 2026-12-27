@@ -6,7 +6,7 @@ const css=document.createElement('style');
 css.textContent=`body.rv-hide #stand,body.rv-hide #stdLead,body.rv-hide #stdNote,body.rv-hide .mc-won,body.rv-hide .mc-res,body.rv-hide .sc-lt,body.rv-hide .sc-m,body.rv-hide .sc-leads,body.rv-hide .tt-c{display:none!important}
 #rvWait{display:none;margin:14px 0;padding:22px;border-radius:16px;background:#1d0430;color:#fff;text-align:center;font-size:18px;line-height:1.5}body.rv-hide #rvWait{display:block}
 #rvBox{position:fixed;inset:0;z-index:2147483000;background:#12041f;color:#f6f1fb;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;font-family:Archivo,system-ui,sans-serif;font-size:16px;line-height:1.35;text-align:left}
-#rvBox *{box-sizing:border-box}#rvBox p,#rvBox h1,#rvBox h2,#rvBox h3,#rvBox ul{margin:0;padding:0;list-style:none;text-shadow:none}
+#rvBox:focus{outline:none}#rvBox *{box-sizing:border-box}#rvBox p,#rvBox h1,#rvBox h2,#rvBox h3,#rvBox ul{margin:0;padding:0;list-style:none;text-shadow:none}
 .rvHero{position:relative;padding:calc(26px + env(safe-area-inset-top)) 18px 0;text-align:center;background:radial-gradient(120% 90% at 50% 100%,#4a1c96 0,#260a4d 45%,#12041f 100%);overflow:hidden}
 .rvHero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .rvHero>*:not(canvas){position:relative}
@@ -74,7 +74,9 @@ async function show(){const [S,R]=await Promise.all([tab('Standings'),tab('Resul
  const pod=b.querySelector('.rvPod'),all=b.querySelector('.rvTop button'),h2=b.querySelector('h2'),hint=b.querySelector('.rvHint');
  const pick=h=>{pod.classList.toggle('f',!!h);pod.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.h===h));b.querySelectorAll('.rvG').forEach(g=>g.hidden=!!h&&!g.dataset.hs.split(' ').includes(h));all.hidden=!h;hint.hidden=!!h;h2.textContent=h?h+' House results':'All results'};
  pod.onclick=e=>{const x=e.target.closest('button');if(x)pick(x.getAttribute('aria-pressed')==='true'?null:x.dataset.h)};all.onclick=()=>pick(null);
- document.body.appendChild(b);fireworks(b.querySelector('canvas'))}
+ /* the 3D course listens on window and cancels swipes: keep ours to ourselves */
+ ['touchstart','touchmove','touchend','wheel','keydown'].forEach(t=>b.addEventListener(t,e=>e.stopPropagation(),{passive:true}));
+ document.body.appendChild(b);b.focus({preventScroll:true});fireworks(b.querySelector('canvas'))}
 let shown=false;
 async function poll(){try{const T=await tab('Reveal');if(String((T[0]||[])[0]).trim()!=='Status')return;
  const v=String((T[1]||[])[0]||'').trim(),on=/^reveal$/i.test(v),win=Object.keys(HC).find(h=>h.toLowerCase()===v.toLowerCase());
