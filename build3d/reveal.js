@@ -38,17 +38,18 @@ function champ(h){if(cup===h)return;cup=h;cancelAnimationFrame(raf);
  fireworks(cover.querySelector('canvas'))}
 async function show(){try{const [S,R]=await Promise.all([tab('Standings'),tab('Results')]);
  const tot=S.slice(1).filter(r=>HC[r[0]]).map(r=>({h:r[0],p:parseFloat(r[1])||0})).sort((a,b)=>b.p-a.p);if(!tot.length)return;
- const rows=R.slice(1).filter(r=>r[0]&&HC[r[2]]&&HC[r[4]]).map(r=>{const f=!(parseFloat(r[5])>parseFloat(r[3])),w=f?r[2]:r[4],l=f?r[4]:r[2],note=r[6]||'';
+ const rows=R.slice(1).filter(r=>r[0]&&HC[r[2]]).map(r=>{const f=!(parseFloat(r[5])>parseFloat(r[3])),w=f?r[2]:r[4],l=f?r[4]:r[2],note=r[6]||'';
   const name=(re,h)=>{const m=note.match(re),v=m&&m[1].trim();return v&&v!==h?v+' ('+h+')':h+' House'};
+  if(!HC[r[4]])return `<div class="rvR"><i class="rvD" style="background:${HC[r[2]]}"></i><b>${E(r[0])}<small>${E(r[2])} House +${E(r[3])}</small></b></div>`;
   return `<div class="rvR"><i class="rvD" style="background:${HC[w]}"></i><b>${E(r[0])}<small>🥇 ${E(name(/Winner:\s*([^.]+)/i,w))}</small><small>🥈 ${E(name(/Runner-up:\s*([^.]+)/i,l))}</small></b></div>`}).join('');
  close();const b=document.createElement('div');b.id='rvBox';
- b.innerHTML=`<canvas></canvas><div id="rvIn"><div>Inteliqo Sports Week 2026</div><h2>🏆 ${E(tot[0].h)} House leads!</h2>${tot.map((t,i)=>`<div class="rvR"><span>${i+1}</span><i class="rvD" style="background:${HC[t.h]}"></i><b>${t.h} House</b><strong>${t.p}</strong></div>`).join('')}<h2>The winners</h2>${rows}<p><button id="rvX">Close</button></p></div>`;
+ b.innerHTML=`<canvas></canvas><div id="rvIn"><div>Inteliqo Sports Week 2026</div><h2>🏆 ${E(tot[0].h)} House wins the House Cup!</h2>${tot.map((t,i)=>`<div class="rvR"><span>${i+1}</span><i class="rvD" style="background:${HC[t.h]}"></i><b>${t.h} House</b><strong>${t.p}</strong></div>`).join('')}<h2>The winners</h2>${rows}<p><button id="rvX">Close</button></p></div>`;
  document.body.appendChild(b);b.querySelector('#rvX').onclick=close;fireworks(b.querySelector('canvas'))}catch(e){}}
 const again=document.createElement('button');again.id='rvAgain';again.textContent='🎆 See the winners';again.onclick=show;document.body.appendChild(again);
 let shown=false;
 async function poll(){try{const T=await tab('Reveal');if(String((T[0]||[])[0]).trim()!=='Status')return;
  const v=String((T[1]||[])[0]||'').trim(),on=/^reveal$/i.test(v),win=Object.keys(HC).find(h=>h.toLowerCase()===v.toLowerCase());
- if(win)champ(win);window.__rvHide=!on;document.body.classList.toggle('rv-hide',!on);document.body.classList.toggle('rv-show',on);
+ if(win)champ(win);else if(cup){cup='';cancelAnimationFrame(raf)}window.__rvHide=!on;document.body.classList.toggle('rv-hide',!on);document.body.classList.toggle('rv-show',on);
  if(on&&!shown){shown=true;setTimeout(show,1500)}if(!on){shown=false;close()}}catch(e){}}
 poll();setInterval(poll,10000);
 })();
