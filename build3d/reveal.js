@@ -10,20 +10,23 @@ css.textContent=`body.rv-hide #stand,body.rv-hide #stdLead,body.rv-hide #stdNote
 .rvHero{position:relative;padding:calc(26px + env(safe-area-inset-top)) 18px 0;text-align:center;background:radial-gradient(120% 90% at 50% 100%,#4a1c96 0,#260a4d 45%,#12041f 100%);overflow:hidden}
 .rvHero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .rvHero>*:not(canvas){position:relative}
-.rvEv{font-size:15px;color:#d9c9f2}
-#rvBox .rvHero h1{font-family:Archivo,sans-serif;font-weight:900;font-stretch:100%;font-size:clamp(40px,13.3vw,88px);white-space:nowrap;line-height:.92;letter-spacing:-.02em;color:#f2c230;margin:12px 0 8px;text-transform:none}
-.rvSub{font-size:19px;font-weight:600;color:#fff}
+.rvEv{font:500 14px/1.3 'JetBrains Mono',monospace;color:#d9c9f2}
+#rvBox .rvHero h1{font-family:Archivo,sans-serif;font-weight:900;font-stretch:72%;font-size:clamp(44px,15vw,112px);white-space:nowrap;line-height:.9;letter-spacing:-.01em;text-transform:uppercase;color:#f2c230;margin:14px 0 14px;text-shadow:3px 3px 0 #7c3fd1,6px 6px 0 #7c3fd1}
+.rvSub{font-family:Archivo,sans-serif;font-weight:900;font-stretch:76%;font-size:25px;line-height:1;text-transform:uppercase;color:#fff}
 .rvPod{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;align-items:end;max-width:560px;height:206px;margin:22px auto 0}
-.rvPod button{appearance:none;border:0;background:none;color:inherit;font:inherit;padding:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .2s}
+.rvPod div{height:100%;display:flex;flex-direction:column;justify-content:flex-end;transition:opacity .2s}
 .rvPod strong{font-size:25px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1;margin-bottom:6px}
 .rvPod span{display:flex;align-items:flex-start;justify-content:center;width:100%;height:var(--h);min-height:40px;padding-top:10px;border-radius:10px 10px 0 0;background:var(--c);color:var(--k);font-weight:700;font-size:15px;transform-origin:bottom;animation:rvUp .7s cubic-bezier(.2,.8,.2,1) both;box-shadow:inset 0 0 0 1.5px var(--b);clip-path:inset(0 0 1.5px)}
-.rvPod.f button:not([aria-pressed=true]){opacity:.38}.rvPod button:focus-visible{outline:3px solid #f2c230;outline-offset:3px;border-radius:10px}
+.rvPod.f div:not(.on){opacity:.38}
 @keyframes rvUp{from{transform:scaleY(.15);opacity:0}}
-.rvMain{max-width:560px;margin:0 auto;padding:26px 18px calc(44px + env(safe-area-inset-bottom))}
-.rvTop{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:4px}
-#rvBox .rvTop h2{font-family:Archivo,sans-serif;font-size:24px;font-weight:800;color:#fff;letter-spacing:-.01em;text-transform:none}
-.rvTop button{appearance:none;border:0;background:none;color:#f2c230;font:600 15px Archivo,sans-serif;padding:10px 0;cursor:pointer}
-.rvHint{font-size:14.5px;color:#bda9d8}
+.rvMain{max-width:560px;margin:0 auto;padding:14px 18px calc(44px + env(safe-area-inset-bottom))}
+#rvBox .rvMain h2{font-family:Archivo,sans-serif;font-size:27px;font-weight:900;font-stretch:76%;text-transform:uppercase;line-height:1.05;color:#fff;letter-spacing:0}
+.rvHint{font-size:15px;color:#bda9d8;padding-top:5px!important}
+.rvTabs{position:sticky;top:0;z-index:3;background:#12041f;padding:calc(12px + env(safe-area-inset-top)) 12px 10px}
+.rvTabs>div{display:grid;grid-template-columns:.8fr 1fr 1fr 1fr 1.15fr;max-width:560px;margin:0 auto;padding:5px;border-radius:999px;background:#1f0a38;border:1.5px solid #4b2a78}
+.rvTabs button{appearance:none;border:0;background:none;color:#f2c230;font:600 14px 'JetBrains Mono',monospace;height:44px;padding:0;border-radius:999px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rvTabs button[aria-pressed=true]{background:#7c3fd1;color:#fff;box-shadow:inset 0 -3px 0 #f2c230}
+.rvTabs button:focus-visible{outline:3px solid #fff;outline-offset:1px}
 .rvG{padding:15px 0 14px;border-bottom:1px solid #35194f}.rvG:last-child{border:0}.rvG[hidden]{display:none}
 #rvBox .rvG h3{font-family:Archivo,sans-serif;font-size:14.5px;font-weight:600;color:#bda9d8;margin-bottom:8px;text-transform:none;letter-spacing:0}
 .rvP{display:grid;grid-template-columns:62px 1fr auto;gap:12px;align-items:start}
@@ -69,11 +72,16 @@ async function show(){const [S,R]=await Promise.all([tab('Standings'),tab('Resul
   return {v:Math.max(A,B),hs:w+' '+l,html:`<h3>${E(r[0])}</h3>`+who(w,nm(/Winner:\s*([^.]+)/i,w),Math.max(A,B),'',x)+who(l,nm(/Runner-up:\s*([^.]+)/i,l),Math.min(A,B),'r')}}).sort((a,b)=>b.v-a.v);
  close();const b=document.createElement('div');b.id='rvBox';b.tabIndex=-1;const mx=tot[0].p||1;
  b.innerHTML=`<header class="rvHero"><canvas aria-hidden="true"></canvas><p class="rvEv">Inteliqo Sports Week 2026</p><h1>${tot[0].h} House</h1><p class="rvSub">House Cup champions</p>
-  <div class="rvPod">${tot.map(t=>`<button type="button" data-h="${t.h}" aria-pressed="false" aria-label="${t.h} House, ${t.p} points. Show its results"><strong>${t.p}</strong><span style="${hv(t.h)};--h:${Math.round(t.p/mx*160)}px">${t.h}</span></button>`).join('')}</div></header>
-  <main class="rvMain"><div class="rvTop"><h2>All results</h2><button type="button" hidden>Show all</button></div><p class="rvHint">Winner first, then runner-up. Tap a House above to see only its results.</p><div class="rvL2">${G.map(g=>`<section class="rvG" data-hs="${g.hs}">${g.html}</section>`).join('')}</div></main>`;
- const pod=b.querySelector('.rvPod'),all=b.querySelector('.rvTop button'),h2=b.querySelector('h2'),hint=b.querySelector('.rvHint');
- const pick=h=>{pod.classList.toggle('f',!!h);pod.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.h===h));b.querySelectorAll('.rvG').forEach(g=>g.hidden=!!h&&!g.dataset.hs.split(' ').includes(h));all.hidden=!h;hint.hidden=!!h;h2.textContent=h?h+' House results':'All results'};
- pod.onclick=e=>{const x=e.target.closest('button');if(x)pick(x.getAttribute('aria-pressed')==='true'?null:x.dataset.h)};all.onclick=()=>pick(null);
+  <div class="rvPod">${tot.map(t=>`<div data-h="${t.h}"><strong>${t.p}</strong><span style="${hv(t.h)};--h:${Math.round(t.p/mx*160)}px">${t.h}</span></div>`).join('')}</div></header>
+  <nav class="rvTabs" aria-label="Choose results"><div>${['All',...tot.map(t=>t.h)].map((h,i)=>`<button type="button" data-h="${h}" aria-pressed="${!i}">${h}</button>`).join('')}</div></nav>
+  <main class="rvMain"><h2>All results</h2><p class="rvHint">Winner in bold, runner-up below.</p><div class="rvL2">${G.map(g=>`<section class="rvG" data-hs="${g.hs}">${g.html}</section>`).join('')}</div></main>`;
+ const pod=b.querySelector('.rvPod'),tabs=b.querySelector('.rvTabs'),h2=b.querySelector('h2'),hint=b.querySelector('.rvHint');
+ tabs.onclick=e=>{const x=e.target.closest('button');if(!x)return;const h=x.dataset.h==='All'?'':x.dataset.h,t=tot.find(q=>q.h===h);
+  tabs.querySelectorAll('button').forEach(q=>q.setAttribute('aria-pressed',q===x));pod.classList.toggle('f',!!h);pod.querySelectorAll('div').forEach(q=>q.classList.toggle('on',q.dataset.h===h));
+  b.querySelectorAll('.rvG').forEach(g=>g.hidden=!!h&&!g.dataset.hs.split(' ').includes(h));
+  h2.textContent=h?h+' House: '+t.p+' points':'All results';
+  if(h){const L=[...b.querySelectorAll('.rvG:not([hidden])')],w=L.filter(g=>g.dataset.hs.split(' ')[0]===h&&g.dataset.hs.includes(' ')).length,r=L.filter(g=>g.dataset.hs.split(' ')[1]===h).length;hint.textContent='Won '+w+', runner-up in '+r+'.'}else hint.textContent='Winner in bold, runner-up below.';
+  const y=b.querySelector('.rvHero').offsetHeight;if(b.scrollTop>y)b.scrollTop=y};
  /* the 3D course listens on window and cancels swipes: keep ours to ourselves */
  ['touchstart','touchmove','touchend','wheel','keydown'].forEach(t=>b.addEventListener(t,e=>e.stopPropagation(),{passive:true}));
  document.body.appendChild(b);b.focus({preventScroll:true});fireworks(b.querySelector('canvas'))}
