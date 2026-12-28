@@ -636,7 +636,7 @@ const damp=(a,b,l,dt)=>lerp(a,b,1-Math.exp(-l*dt));
 const mapEl=$('#map'),mapMe=$('#mapme');
 function frame(now){const raw=(now-last)/1000;const dt=Math.min(.05,raw);last=now;const time=now/1000;
  /* a full-screen panel covers the course: skip drawing it, so phones stay cool and the panel scrolls smoothly */
- if(document.body.classList.contains('dz-open')||document.body.classList.contains('mc-open')||mapEl.classList.contains('on')){requestAnimationFrame(frame);return}
+ if(document.body.classList.contains('rv-hide')||document.getElementById('rvBox')||document.body.classList.contains('dz-open')||document.body.classList.contains('mc-open')||mapEl.classList.contains('on')){requestAnimationFrame(frame);return}
  ftAvg=lerp(ftAvg,raw*1000,.05);ftT+=raw;if(ftT>2){ftT=0;if(ftAvg>24&&pr>PRF){pr=Math.max(PRF,pr-.25);renderer.setPixelRatio(pr);renderer.setSize(innerWidth,innerHeight)}else if(ftAvg>27&&pr<=PRF&&!LOW)goLow();else if(ftAvg>30&&LOW&&pr>1){pr=1;renderer.setPixelRatio(1);renderer.setSize(innerWidth,innerHeight)}}
  const s=started?sNow():0;const tT=tFromS(s);
  if(RM||snapNext){tCur=tT;tVel=0}else{const k=26,c=2*Math.sqrt(k),n=4,h=dt/n;for(let i=0;i<n;i++){tVel+=(k*(tT-tCur)-c*tVel)*h;tCur+=tVel*h}}
